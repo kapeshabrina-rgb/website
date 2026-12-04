@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alur Ticketing &amp; Syarat Ketentuan — TIXCEED.ID</title>
+  <meta
+    name="description"
+    content="Panduan lengkap alur war tiket dan Syarat & Ketentuan jasa war tiket konser TIXCEED.ID."
+  />
+
+  <!-- Google Fonts: Fraunces & Plus Jakarta Sans (Identik dengan index.html) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#FFFDF5",
+            butter: "#FFF2B4",
+            forest: "#15370D",
+            sage: "#728E6D",
+            gold: "#E5CD82",
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', "Georgia", "serif"],
+            sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+          },
+          boxShadow: {
+            editorial: "0 10px 30px -12px rgba(21, 55, 13, 0.12)",
+            sticker: "0 6px 18px -4px rgba(21, 55, 13, 0.18)",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #fffdf5;
+      color: #15370d;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-organic-dots {
+      background-image: radial-gradient(rgba(114, 142, 109, 0.16) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    /* Smooth accordion content transition */
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-panel {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fffdf5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #728e6d;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-forest overflow-x-hidden selection:bg-butter selection:text-forest">
+
+  <!-- =========================================================
+       NAVBAR (Sticky, Identik dengan index.html + Tombol Kembali)
+  ========================================================== -->
+  <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-forest/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Left: Logo Placeholder + Brand Text -->
+        <a href="index.html" class="flex items-center gap-2.5 group focus:outline-none">
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='14' fill='%23FFF2B4'/%3E%3Cpath d='M35 13C24.5 13 16 19.5 15 30.5C15 32.5 16.5 34 18.5 34C29.5 33 35 24.5 35 13Z' fill='%23728E6D' stroke='%2315370D' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13 35C18.5 29.5 24.5 23.5 31.5 17.5' stroke='%2315370D' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='33.5' cy='31.5' r='3.5' fill='%23E5CD82' stroke='%2315370D' stroke-width='1.8'/%3E%3C/svg%3E"
+            alt="Logo Daun TIXCEED.ID"
+            class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-contain border border-forest/15 transition-transform duration-300 group-hover:rotate-3"
+          />
+          <div class="leading-tight">
+            <span class="block font-serif font-extrabold text-lg sm:text-xl tracking-tight text-forest">
+              TIXCEED.ID
+            </span>
+            <span class="block text-[11px] sm:text-xs font-medium italic text-sage tracking-wide">
+              From Seed to Succeed
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6 lg:gap-7" aria-label="Primary Navigation">
+          <a
+            href="index.html"
+            class="inline-flex items-center gap-1.5 rounded-full border border-forest/20 bg-white/70 px-3.5 py-1.5 text-xs font-bold text-forest hover:bg-butter/70 transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span data-i18n="navBackHome">Beranda</span>
+          </a>
+
+          <a
+            href="index.html#events"
+            data-i18n="navEvents"
+            class="text-sm font-semibold text-forest/80 hover:text-forest transition-colors"
+          >
+            Events
+          </a>
+          <a
+            href="index.html#cara-kerja"
+            data-i18n="navHowItWorks"
+            class="text-sm font-semibold text-forest/80 hover:text-forest transition-colors"
+          >
+            Cara Kerja
+          </a>
+          <a
+            href="tnc.html"
+            aria-current="page"
+            data-i18n="navTnc"
+            class="text-sm font-bold text-forest underline decoration-sage decoration-2 underline-offset-4"
+          >
+            TnC &amp; FAQ
+          </a>
+
+          <!-- Language Toggle ID | EN -->
+          <div
+            class="inline-flex items-center rounded-full border border-forest/20 bg-white/70 p-0.5 text-xs font-bold"
+            role="group"
+            aria-label="Language switcher"
+          >
+            <button
+              type="button"
+              data-lang-btn="id"
+              class="lang-btn px-2.5 py-1 rounded-full transition-colors bg-forest text-cream"
+            >
+              ID
+            </button>
+            <button
+              type="button"
+              data-lang-btn="en"
+              class="lang-btn px-2.5 py-1 rounded-full transition-colors text-forest/70 hover:text-forest"
+            >
+              EN
+            </button>
+          </div>
+
+          <!-- Small Chat WA Button -->
+          <a
+            href="https://wa.me/6289672005853"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-bold text-cream shadow-sm hover:bg-forest/90 transition-all hover:-translate-y-0.5"
+          >
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.03 2C6.51 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.37L2.47 21.5l4.26-1.11A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2Zm5.82 14.12c-.25.7-1.43 1.34-1.99 1.41-.51.07-1.15.1-1.86-.12-.44-.14-1-.33-1.71-.64-3-1.3-4.96-4.32-5.11-4.52-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.53.25.6.86 2.1.94 2.25.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.48.12.66-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42Z"/>
+            </svg>
+            <span data-i18n="navChatWa">Chat WA</span>
+          </a>
+        </nav>
+
+        <!-- Mobile Controls -->
+        <div class="flex md:hidden items-center gap-2">
+          <div
+            class="inline-flex items-center rounded-full border border-forest/20 bg-white/80 p-0.5 text-[11px] font-bold"
+            role="group"
+            aria-label="Mobile language switcher"
+          >
+            <button
+              type="button"
+              data-lang-btn="id"
+              class="lang-btn px-2 py-1 rounded-full transition-colors bg-forest text-cream"
+            >
+              ID
+            </button>
+            <button
+              type="button"
+              data-lang-btn="en"
+              class="lang-btn px-2 py-1 rounded-full transition-colors text-forest/70"
+            >
+              EN
+            </button>
+          </div>
+
+          <a
+            href="https://wa.me/6289672005853"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 rounded-full bg-forest px-3 py-1.5 text-xs font-bold text-cream"
+          >
+            <span data-i18n="navChatWa">Chat WA</span>
+          </a>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Buka menu navigasi"
+            class="p-2 rounded-xl border border-forest/15 text-forest hover:bg-butter/50 transition-colors"
+          >
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-forest/10 space-y-1">
+        <a
+          href="index.html"
+          class="mobile-nav-link flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm font-bold text-forest bg-butter/40"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span data-i18n="navBackHomeFull">Kembali ke Beranda</span>
+        </a>
+        <a
+          href="index.html#events"
+          data-i18n="navEvents"
+          class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-forest hover:bg-butter/60 transition-colors"
+        >
+          Events
+        </a>
+        <a
+          href="index.html#cara-kerja"
+          data-i18n="navHowItWorks"
+          class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-forest hover:bg-butter/60 transition-colors"
+        >
+          Cara Kerja
+        </a>
+        <a
+          href="tnc.html"
+          data-i18n="navTnc"
+          class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-bold text-forest hover:bg-butter/60 transition-colors"
+        >
+          TnC &amp; FAQ
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HEADER HALAMAN
+    ========================================================== -->
+    <section class="relative bg-organic-dots pt-8 pb-10 sm:pt-12 sm:pb-14">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-5">
+          <a
+            href="index.html"
+            class="inline-flex items-center gap-2 rounded-full bg-butter/70 border border-forest/15 px-3.5 py-1.5 text-xs font-bold text-forest hover:bg-butter transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span data-i18n="backToHome">Kembali ke Beranda</span>
+          </a>
+        </div>
+
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 rounded-full bg-sage/15 border border-sage/30 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-forest">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            <span data-i18n="headerTag">Panduan &amp; Aturan Main</span>
+          </div>
+
+          <h1
+            data-i18n="pageTitle"
+            class="font-serif font-extrabold text-3xl sm:text-5xl leading-[1.1] tracking-tight text-forest"
+          >
+            Alur Ticketing &amp; Syarat Ketentuan
+          </h1>
+
+          <!-- Wavy Accent -->
+          <div class="w-40 sm:w-52" aria-hidden="true">
+            <svg viewBox="0 0 220 14" fill="none" class="w-full h-auto">
+              <path
+                d="M2 8C22 2 42 12 62 7C82 2 102 12 122 7C142 2 162 12 182 7C198 3 210 6 218 8"
+                stroke="#728E6D"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <p
+            data-i18n="pageSubtitle"
+            class="font-serif italic text-base sm:text-xl text-forest/85 leading-relaxed"
+          >
+            Baca panduan lengkap alur war dan aturan main TIXCEED.ID sebelum melakukan pemesanan.
+          </p>
+        </div>
+
+        <!-- Quick Anchor Pills -->
+        <div class="mt-6 flex flex-wrap gap-2.5">
+          <a
+            href="#alur-ticketing"
+            class="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-bold text-cream hover:bg-forest/90 transition-colors"
+            data-i18n="pillFlow"
+          >
+            A. Alur Ticketing (4 Langkah)
+          </a>
+          <a
+            href="#syarat-ketentuan"
+            class="inline-flex items-center gap-1.5 rounded-full border border-forest/25 bg-white/80 px-4 py-2 text-xs font-bold text-forest hover:bg-butter/60 transition-colors"
+            data-i18n="pillTnc"
+          >
+            B. Syarat &amp; Ketentuan (12 Poin)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave Divider to Butter -->
+    <div class="w-full overflow-hidden leading-none bg-cream" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" fill="none" preserveAspectRatio="none" class="w-full h-7 sm:h-10">
+        <path
+          d="M0 22C200 44 420 0 720 22C1020 44 1240 0 1440 22V44H0V22Z"
+          fill="#FFF2B4"
+        />
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         BAGIAN A: ALUR TICKETING (4 Langkah Visual)
+    ========================================================== -->
+    <section id="alur-ticketing" class="bg-butter pt-6 pb-14 sm:pt-8 sm:pb-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-forest/75 mb-1.5" data-i18n="secAEyebrow">
+              Bagian A
+            </span>
+            <h2 class="font-serif font-bold text-2xl sm:text-4xl text-forest" data-i18n="secATitle">
+              Alur Ticketing
+            </h2>
+          </div>
+          <span class="inline-flex self-start sm:self-auto items-center rounded-full bg-cream border border-forest/15 px-3.5 py-1.5 text-xs font-bold text-forest">
+            4 Langkah Visual
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <!-- Langkah 1 -->
+          <article class="rounded-2xl bg-cream border border-forest/15 p-5 sm:p-6 shadow-editorial flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-forest text-butter font-serif font-extrabold text-lg">
+                  01
+                </span>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-sage" data-i18n="stepTag1">
+                  Persiapan
+                </span>
+              </div>
+              <div class="w-9 h-9 rounded-xl bg-butter/80 border border-forest/10 flex items-center justify-center text-forest">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+            </div>
+
+            <h3 class="font-serif font-bold text-xl text-forest" data-i18n="flow1Title">
+              Kirim Data &amp; Persiapan
+            </h3>
+
+            <ul class="space-y-2.5 text-sm text-forest/85 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span>
+                <span data-i18n="flow1Item1">
+                  Isi form data diri (nama, identitas, email) setelah jadwal dan detail event rilis.
+                </span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span>
+                <span data-i18n="flow1Item2">
+                  <strong>Akun Ticketing:</strong> Menyesuaikan platform—bisa <em>guest checkout</em>, pakai akun tim kami, atau akun pribadimu jika diwajibkan. Data pada tiket tetap menggunakan data pribadimu.
+                </span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Langkah 2 -->
+          <article class="rounded-2xl bg-cream border border-forest/15 p-5 sm:p-6 shadow-editorial flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-forest text-butter font-serif font-extrabold text-lg">
+                  02
+                </span>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-sage" data-i18n="stepTag2">
+                  Sesi War
+                </span>
+              </div>
+              <div class="w-9 h-9 rounded-xl bg-butter/80 border border-forest/10 flex items-center justify-center text-forest">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+              </div>
+            </div>
+
+            <h3 class="font-serif font-bold text-xl text-forest" data-i18n="flow2Title">
+              Hari War (Wajib Standby)
+            </h3>
+
+            <ul class="space-y-2.5 text-sm text-forest/85 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span>
+                <span data-i18n="flow2Item1">
+                  Tim kami melakukan war menggunakan datamu sesuai jadwal ticketing.
+                </span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span>
+                <span data-i18n="flow2Item2">
+                  Pastikan HP aktif selama sesi berlangsung untuk koordinasi pembayaran/OTP <em>(kecuali memilih opsi Full Payment untuk event lokal)</em>.
+                </span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Langkah 3 (Full Width on md+ karena informasinya lebih detail) -->
+          <article class="md:col-span-2 rounded-2xl bg-cream border border-forest/15 p-5 sm:p-7 shadow-editorial flex flex-col gap-5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-forest text-butter font-serif font-extrabold text-lg">
+                  03
+                </span>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-sage" data-i18n="stepTag3">
+                  Pembayaran
+                </span>
+              </div>
+              <div class="w-9 h-9 rounded-xl bg-butter/80 border border-forest/10 flex items-center justify-center text-forest">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                </svg>
+              </div>
+            </div>
+
+            <h3 class="font-serif font-bold text-xl sm:text-2xl text-forest" data-i18n="flow3Title">
+              Pembayaran Tiket &amp; Fee Jasa
+            </h3>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-sm text-forest/85 leading-relaxed">
+              <!-- Jika Gagal -->
+              <div class="rounded-xl bg-butter/35 border border-forest/10 p-4 space-y-1.5">
+                <p class="font-bold text-forest" data-i18n="flow3FailTitle">Jika Gagal</p>
+                <p data-i18n="flow3FailDesc">
+                  Proses selesai, <strong>bebas biaya apapun (Rp 0)</strong>. <em>(Dana Full Payment di-refund 100% maks. 3 jam setelah war)</em>.
+                </p>
+              </div>
+
+              <!-- Jika Secured: Jalur Standar -->
+              <div class="rounded-xl bg-sage/10 border border-sage/30 p-4 space-y-2">
+                <p class="font-bold text-forest" data-i18n="flow3StdTitle">Jika Secured — Jalur Standar (Self Payment)</p>
+                <ul class="space-y-1.5 text-xs sm:text-sm">
+                  <li data-i18n="flow3StdLocal">
+                    🇮🇩 <strong>Event Lokal:</strong> Admin kirim nomor VA / QRIS resmi platform, kamu bayar sendiri sebelum waktu habis.
+                  </li>
+                  <li data-i18n="flow3StdIntl">
+                    🌏 <strong>Event Internasional:</strong> Admin membantu koordinasi pembayaran kartu (<em>Visa/Mastercard</em>) + <strong>OTP</strong> secara <em>real-time</em> saat <em>checkout</em>.
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Opsi Full Payment -->
+              <div class="rounded-xl bg-gold/25 border border-forest/15 p-4 space-y-1.5">
+                <p class="font-bold text-forest" data-i18n="flow3FullTitle">Opsi Full Payment (Khusus Event Lokal VA/QRIS)</p>
+                <p data-i18n="flow3FullDesc">
+                  Bagi yang berhalangan <em>standby</em> saat war, transfer estimasi total (<strong>Harga Tiket + Admin Platform + Tax + Fee Jasa</strong>) maksimal <strong>H-12 jam</strong> sebelum war ke rekening Tixceed. Bukti pembelian dikirim setelah transaksi <em>(selisih biaya admin direkap menyusul)</em>.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Langkah 4 (Full Width or balanced card) -->
+          <article class="md:col-span-2 rounded-2xl bg-cream border border-forest/15 p-5 sm:p-6 shadow-editorial flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-forest text-butter font-serif font-extrabold text-lg">
+                  04
+                </span>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-sage" data-i18n="stepTag4">
+                  Serah Terima
+                </span>
+              </div>
+              <div class="w-9 h-9 rounded-xl bg-butter/80 border border-forest/10 flex items-center justify-center text-forest">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+            </div>
+
+            <h3 class="font-serif font-bold text-xl text-forest" data-i18n="flow4Title">
+              Penyerahan Tiket &amp; Pembayaran Fee Jaswar
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-forest/85 leading-relaxed">
+              <div class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span>
+                <span data-i18n="flow4Item1">
+                  Bukti <em>booking</em> / <em>e-ticket</em> dikirim langsung ke emailmu, melalui fitur <em>transfer ticket</em>, atau serah terima penuh akun tim yang digunakan saat war.
+                </span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sage shrink-0"></span>
+                <span data-i18n="flow4Item2">
+                  <strong>Fee Jasa:</strong> Transfer ke <strong>Wise / BCA</strong> Tixceed maksimal <strong>1 jam</strong> setelah admin mengirimkan nomor rekening.
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave Divider Back to Cream -->
+    <div class="w-full overflow-hidden leading-none bg-butter" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" fill="none" preserveAspectRatio="none" class="w-full h-7 sm:h-10">
+        <path
+          d="M0 14C240 44 480 0 720 22C960 44 1200 0 1440 22V44H0V14Z"
+          fill="#FFFDF5"
+        />
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         BAGIAN B: SYARAT & KETENTUAN (Accordion Interaktif)
+    ========================================================== -->
+    <section id="syarat-ketentuan" class="py-14 sm:py-20 bg-cream">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-sage mb-1.5" data-i18n="secBEyebrow">
+              Bagian B
+            </span>
+            <h2 class="font-serif font-bold text-2xl sm:text-4xl text-forest" data-i18n="secBTitle">
+              Syarat &amp; Ketentuan
+            </h2>
+            <p class="mt-1.5 text-sm text-forest/75" data-i18n="secBSubtitle">
+              Klik tiap poin di bawah untuk membaca detail ketentuannya.
+            </p>
+          </div>
+
+          <!-- Expand / Collapse All Controls -->
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <button
+              id="btn-expand-all"
+              type="button"
+              class="rounded-full border border-forest/20 bg-white px-3.5 py-1.5 text-xs font-bold text-forest hover:bg-butter/60 transition-colors"
+              data-i18n="btnExpandAll"
+            >
+              Buka Semua
+            </button>
+            <button
+              id="btn-collapse-all"
+              type="button"
+              class="rounded-full border border-forest/20 bg-white px-3.5 py-1.5 text-xs font-bold text-forest/80 hover:bg-butter/60 transition-colors"
+              data-i18n="btnCollapseAll"
+            >
+              Tutup Semua
+            </button>
+          </div>
+        </div>
+
+        <!-- Accordion List (12 Poin) -->
+        <div id="tnc-accordion" class="space-y-3">
+          <!-- Item 1 (Default open) -->
+          <div class="accordion-item rounded-2xl bg-white border border-forest/15 shadow-sm overflow-hidden" data-open="true">
+            <button
+              type="button"
+              class="accordion-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-butter/25 transition-colors"
+              aria-expanded="true"
+            >
+              <div class="flex items-center gap-3.5">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-butter border border-forest/15 flex items-center justify-center text-xs font-extrabold text-forest">
+                  01
+                </span>
+                <span class="font-serif font-bold text-base sm:text-lg text-forest" data-i18n="tnc1Title">
+                  Tanpa DP (Jalur Standar)
+                </span>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="px-5 pb-4 pt-1 pl-[3.625rem] text-sm text-forest/85 leading-relaxed" data-i18n="tnc1Desc">
+                  Tidak ada pembayaran di muka pada jalur standar. Fee jasa dibayar setelah tiket secured.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="accordion-item rounded-2xl bg-white border border-forest/15 shadow-sm overflow-hidden" data-open="false">
+            <button
+              type="button"
+              class="accordion-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-butter/25 transition-colors"
+              aria-expanded="false"
+            >
+              <div class="flex items-center gap-3.5">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-butter border border-forest/15 flex items-center justify-center text-xs font-extrabold text-forest">
+                  02
+                </span>
+                <span class="font-serif font-bold text-base sm:text-lg text-forest" data-i18n="tnc2Title">
+                  Tidak Ada Jaminan 100%
+                </span>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="px-5 pb-4 pt-1 pl-[3.625rem] text-sm text-forest/85 leading-relaxed" data-i18n="tnc2Desc">
+                  Hasil war bergantung pada kompetisi, sistem penjual, dan koneksi. Kami berusaha maksimal, tapi tidak bisa menjamin hasil.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="accordion-item rounded-2xl bg-white border border-forest/15 shadow-sm overflow-hidden" data-open="false">
+            <button
+              type="button"
+              class="accordion-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-butter/25 transition-colors"
+              aria-expanded="false"
+            >
+              <div class="flex items-center gap-3.5">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-butter border border-forest/15 flex items-center justify-center text-xs font-extrabold text-forest">
+                  03
+                </span>
+                <span class="font-serif font-bold text-base sm:text-lg text-forest" data-i18n="tnc3Title">
+                  Gagal = Tidak Ada Fee
+                </span>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="px-5 pb-4 pt-1 pl-[3.625rem] text-sm text-forest/85 leading-relaxed" data-i18n="tnc3Desc">
+                  Jika tiket tidak berhasil didapat, kamu tidak membayar fee jasa.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="accordion-item rounded-2xl bg-white border border-forest/15 shadow-sm overflow-hidden" data-open="false">
+            <button
+              type="button"
+              class="accordion-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-butter/25 transition-colors"
+              aria-expanded="false"
+            >
+              <div class="flex items-center gap-3.5">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-butter border border-forest/15 flex items-center justify-center text-xs font-extrabold text-forest">
+                  04
+                </span>
+                <span class="font-serif font-bold text-base sm:text-lg text-forest" data-i18n="tnc4Title">
+                  Privasi &amp; Keamanan Data
+                </span>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="px-5 pb-4 pt-1 pl-[3.625rem] text-sm text-forest/85 leading-relaxed" data-i18n="tnc4Desc">
+                  Tiket didaftarkan memakai data kamu. Data hanya dipakai untuk proses war event terkait, tidak dibagikan ke pihak lain, dan segera dihapus ketika ticketing selesai.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="accordion-item rounded-2xl bg-white border border-forest/15 shadow-sm overflow-hidden" data-open="false">
+            <button
+              type="button"
+              class="accordion-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-butter/25 transition-colors"
+              aria-expanded="false"
+            >
+              <div class="flex items-center gap-3.5">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-butter border border-forest/15 flex items-center justify-center text-xs font-extrabold text-forest">
+                  05
+                </span>
+                <span class="font-serif font-bold text-base sm:text-lg text-forest" data-i18n="tnc5Title">
+                  Opsi Pembayaran Tiket
+                </span>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="px-5 pb-4 pt-1 pl-[3.625rem] text-sm text-forest/85 leading-relaxed" data-i18n="tnc5Desc">
+                  Tersedia <strong>Self Payment</strong> (bayar sendiri via VA/QRIS resmi platform untuk lokal, atau koordinasi pembayaran kartu Visa/Mastercard + OTP secara <em>real-time</em> untuk internasional) dan <strong>Full Payment</strong> (khusus event lokal VA/QRIS, transfer estimasi total maks. H-12 jam sebelum war; selisih biaya admin/kelebihan akan dihubungi setelah ticketing selesai).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="accordion-item rounded-2xl bg-white border border-forest/15 shadow-sm overflow-hidden" data-open="false">
+            <button
+              type="button"
+              class="accordion-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-butter/25 transition-colors"
+              aria-expanded="false"
+            >
+              <div class="flex items-center gap-3.5">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-butter border border-forest/15 flex items-center justify-center text-xs font-extrabold text-forest">
+                  06
+                </span>
+                <span class="font-serif font-bold text-base sm:text-lg text-forest" data-i18n="tnc6Title">
+                  Telat Bayar / OTP (Tiket Hangus)
+                </span>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="px-5 pb-4 pt-1 pl-[3.625rem] text-sm text-forest/85 leading-relaxed" data-i18n="tnc6Desc">
+                  Tiket yang hangus karena terlambat bayar VA/QRIS atau terlambat memberikan kode OTP bukan tanggung jawab Tixceed; fee jasa tetap dibayar penuh.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 7 -->
+          <div class="accordion-item rounded-2xl bg-white border border-forest/15 shadow-sm overflow-hidden" data-open="false">
+            <button
+              type="button"
+              class="accordion-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-butter/25 transition-colors"
+              aria-expanded="false"
+            >
+              <div class="flex items-center gap-3.5">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-butter border border-forest/15 flex items-center justify-center text-xs font-extrabold text-forest">
+                  07
+                </span>
+                <span class="font-serif font-bold text-base sm:text-lg text-forest" data-i18n="tnc7Title">
+                  Cancel Saat Ticketing
+                </span>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="px-5 pb-4 pt-1 pl-[3.625rem] text-sm text-forest/85 leading-relaxed" data-i18n="tnc7Desc">
+                  Tiket yang hangus karena customer batal menggunakan jasa kami saat proses war/checkout berlangsung bukan tanggung jawab Tixceed; fee tetap dibayarkan penuh.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 8 -->
+          <div class="accordion-item rounded-2xl bg-white border border-forest/15 shadow-sm overflow-hidden" data-open="false">
+            <button
+              type="button"
+              class="accordion-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-butter/25 transition-colors"
+              aria-expanded="false"
+            >
+              <div class="flex items-center gap-3.5">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-butter border border-forest/15 flex items-center justify-center text-xs font-extrabold text-forest">
+                  08
+                </span>
+                <span class="font-serif font-bold text-base sm:text-lg text-forest" data-i18n="tnc8Title">
+                  Batal / WTS Setelah Secured
+                </span>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="px-5 pb-4 pt-1 pl-[3.625rem] text-sm text-forest/85 leading-relaxed" data-i18n="tnc8Desc">
+                  Jika customer ingin melakukan cancel/WTS tiket setelah secured, fee tetap dibayar dan tidak berlaku refund karena jasa war sudah selesai.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 9 -->
+          <div class="accordion-item rounded-2xl bg-white border border-forest/15 shadow-sm overflow-hidden" data-open="false">
+            <button
+              type="button"
+              class="accordion-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-butter/25 transition-colors"
+              aria-expanded="false"
+            >
+              <div class="flex items-center gap-3.5">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-butter border border-forest/15 flex items-center justify-center text-xs font-extrabold text-forest">
+                  09
+                </span>
+                <span class="font-serif font-bold text-base sm:text-lg text-forest" data-i18n="tnc9Title">
+                  Pemindahtanganan Tiket
+                </span>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="px-5 pb-4 pt-1 pl-[3.625rem] text-sm text-forest/85 leading-relaxed" data-i18n="tnc9Desc">
+                  Mengikuti aturan resmi penyelenggara dan platform ticketing.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 10 -->
+          <div class="accordion-item rounded-2xl bg-white border border-forest/15 shadow-sm overflow-hidden" data-open="false">
+            <button
+              type="button"
+              class="accordion-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-butter/25 transition-colors"
+              aria-expanded="false"
+            >
+              <div class="flex items-center gap-3.5">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-butter border border-forest/15 flex items-center justify-center text-xs font-extrabold text-forest">
+                  10
+                </span>
+                <span class="font-serif font-bold text-base sm:text-lg text-forest" data-i18n="tnc10Title">
+                  Perubahan Jadwal &amp; Informasi
+                </span>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="px-5 pb-4 pt-1 pl-[3.625rem] text-sm text-forest/85 leading-relaxed" data-i18n="tnc10Desc">
+                  Jadwal dan informasi event mengikuti keputusan penyelenggara dan bisa berubah. Update akan diinfokan di web dan Twitter/X.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 11 -->
+          <div class="accordion-item rounded-2xl bg-white border border-forest/15 shadow-sm overflow-hidden" data-open="false">
+            <button
+              type="button"
+              class="accordion-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-butter/25 transition-colors"
+              aria-expanded="false"
+            >
+              <div class="flex items-center gap-3.5">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-butter border border-forest/15 flex items-center justify-center text-xs font-extrabold text-forest">
+                  11
+                </span>
+                <span class="font-serif font-bold text-base sm:text-lg text-forest" data-i18n="tnc11Title">
+                  Keabsahan Komunikasi
+                </span>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="px-5 pb-4 pt-1 pl-[3.625rem] text-sm text-forest/85 leading-relaxed" data-i18n="tnc11Desc">
+                  Hanya hubungi kami lewat kontak resmi di web ini. Pembayaran tiket jalur standar tidak pernah ke rekening pribadi.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 12 -->
+          <div class="accordion-item rounded-2xl bg-white border border-forest/15 shadow-sm overflow-hidden" data-open="false">
+            <button
+              type="button"
+              class="accordion-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-butter/25 transition-colors"
+              aria-expanded="false"
+            >
+              <div class="flex items-center gap-3.5">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-butter border border-forest/15 flex items-center justify-center text-xs font-extrabold text-forest">
+                  12
+                </span>
+                <span class="font-serif font-bold text-base sm:text-lg text-forest" data-i18n="tnc12Title">
+                  Pembayaran Service Fee
+                </span>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <p class="px-5 pb-4 pt-1 pl-[3.625rem] text-sm text-forest/85 leading-relaxed" data-i18n="tnc12Desc">
+                  Via <strong>Wise / Indonesian Bank (BCA)</strong> maksimal 1 jam setelah admin membagikan nomor rekening.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN C: CTA BAWAH
+    ========================================================== -->
+    <section class="pb-16 sm:pb-20 bg-cream">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl bg-butter border-2 border-forest/15 p-6 sm:p-10 shadow-editorial text-center relative overflow-hidden">
+          <!-- Decorative circular sticker accent -->
+          <div class="hidden sm:flex absolute -top-4 -right-4 w-20 h-20 rounded-full bg-gold/60 border border-forest/20 items-center justify-center rotate-12 pointer-events-none" aria-hidden="true">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-forest">Ready!</span>
+          </div>
+
+          <p class="text-xs font-bold uppercase tracking-widest text-sage mb-2" data-i18n="ctaEyebrow">
+            Siap Lanjut?
+          </p>
+          <h2 class="font-serif font-extrabold text-2xl sm:text-3xl text-forest mb-6" data-i18n="ctaBoxTitle">
+            Sudah paham alur dan ketentuannya?
+          </h2>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+            <a
+              href="index.html#events"
+              class="inline-flex items-center justify-center gap-2 rounded-2xl bg-forest px-6 py-3.5 text-sm font-bold text-cream shadow-sm hover:bg-forest/90 transition-all hover:-translate-y-0.5"
+            >
+              <span data-i18n="ctaBackEvents">Kembali ke Event</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+
+            <a
+              href="https://wa.me/6289672005853"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-forest bg-cream px-6 py-3 text-sm font-bold text-forest hover:bg-white transition-colors"
+            >
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.03 2C6.51 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.37L2.47 21.5l4.26-1.11A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2Zm5.82 14.12c-.25.7-1.43 1.34-1.99 1.41-.51.07-1.15.1-1.86-.12-.44-.14-1-.33-1.71-.64-3-1.3-4.96-4.32-5.11-4.52-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.53.25.6.86 2.1.94 2.25.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.48.12.66-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42Z"/>
+              </svg>
+              <span data-i18n="ctaAskAdminWa">Tanya Admin via WA</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER (Identik dengan index.html — #15370D, Teks #FFF2B4)
+  ========================================================== -->
+  <footer class="bg-forest text-butter pt-12 pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-butter/15">
+        <!-- Brand -->
+        <div class="space-y-2">
+          <h2 class="font-serif font-extrabold text-2xl tracking-tight text-butter">
+            TIXCEED.ID
+          </h2>
+          <p class="text-sm italic text-gold">From Seed to Succeed</p>
+          <p class="text-xs text-butter/80 leading-relaxed max-w-xs pt-1">
+            Indonesia-based ticketing service, open for local &amp; international events and customers worldwide.
+          </p>
+        </div>
+
+        <!-- Operational Hours -->
+        <div class="space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-gold" data-i18n="footerHoursTitle">
+            Jam Operasional Admin
+          </h3>
+          <p class="text-base font-bold text-butter">09.00 – 00.00 WIB</p>
+          <div class="pt-2">
+            <a
+              href="index.html"
+              class="text-xs font-semibold text-butter/85 underline underline-offset-4 hover:text-gold transition-colors"
+              data-i18n="footerBackHome"
+            >
+              Kembali ke Beranda
+            </a>
+          </div>
+        </div>
+
+        <!-- Contacts & Socials -->
+        <div class="space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-gold" data-i18n="footerContactTitle">
+            Kontak &amp; Sosial Media
+          </h3>
+          <ul class="space-y-2.5 text-sm">
+            <li>
+              <a
+                href="https://wa.me/6289672005853"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-butter hover:text-gold transition-colors"
+              >
+                <span class="font-semibold">WhatsApp:</span>
+                <span class="underline underline-offset-4">+62 896-7200-5853</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://x.com/bookouet?s=11&t=toWpwUffLzABNsw5ibFEog"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-butter hover:text-gold transition-colors"
+              >
+                <span class="font-semibold">X (Twitter):</span>
+                <span class="underline underline-offset-4">@bookouet</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/tixceed.id?fqnt=MWJkZWJ6a3ltd3JvbQ%3D%3D&utm_source=qr"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-butter hover:text-gold transition-colors"
+              >
+                <span class="font-semibold">Instagram:</span>
+                <span class="underline underline-offset-4">@tixceed.id</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-butter/70">
+        <p>&copy; <span id="footer-year"></span> TIXCEED.ID. All rights reserved.</p>
+        <p>From Seed to Succeed</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT (Mobile Menu, Accordion, ID|EN Toggle)
+  ========================================================== -->
+  <script>
+    (function () {
+      const yearEl = document.getElementById("footer-year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // -------------------------------------------------------
+      // 1. Mobile Navigation Drawer
+      // -------------------------------------------------------
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const iconOpen = document.getElementById("menu-icon-open");
+      const iconClose = document.getElementById("menu-icon-close");
+      const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+
+      function toggleMobileMenu(forceClose = false) {
+        const isOpen = !mobileMenu.classList.contains("hidden");
+        const shouldOpen = forceClose ? false : !isOpen;
+        mobileMenu.classList.toggle("hidden", !shouldOpen);
+        iconOpen.classList.toggle("hidden", shouldOpen);
+        iconClose.classList.toggle("hidden", !shouldOpen);
+        mobileMenuBtn.setAttribute("aria-expanded", String(shouldOpen));
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener("click", () => toggleMobileMenu());
+      }
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => toggleMobileMenu(true));
+      });
+
+      // -------------------------------------------------------
+      // 2. Interactive Accordion (Bagian B)
+      // -------------------------------------------------------
+      const accordionItems = document.querySelectorAll(".accordion-item");
+      const expandAllBtn = document.getElementById("btn-expand-all");
+      const collapseAllBtn = document.getElementById("btn-collapse-all");
+
+      function setItemState(item, open) {
+        item.setAttribute("data-open", String(open));
+        const trigger = item.querySelector(".accordion-trigger");
+        if (trigger) {
+          trigger.setAttribute("aria-expanded", String(open));
+        }
+      }
+
+      accordionItems.forEach((item) => {
+        const trigger = item.querySelector(".accordion-trigger");
+        if (!trigger) return;
+        trigger.addEventListener("click", () => {
+          const isOpen = item.getAttribute("data-open") === "true";
+          setItemState(item, !isOpen);
+        });
+      });
+
+      if (expandAllBtn) {
+        expandAllBtn.addEventListener("click", () => {
+          accordionItems.forEach((item) => setItemState(item, true));
+        });
+      }
+
+      if (collapseAllBtn) {
+        collapseAllBtn.addEventListener("click", () => {
+          accordionItems.forEach((item) => setItemState(item, false));
+        });
+      }
+
+      // -------------------------------------------------------
+      // 3. Bilingual Toggle (ID | EN) — Default: ID
+      // -------------------------------------------------------
+      const translations = {
+        id: {
+          navBackHome: "Beranda",
+          navBackHomeFull: "Kembali ke Beranda",
+          navEvents: "Events",
+          navHowItWorks: "Cara Kerja",
+          navTnc: "TnC & FAQ",
+          navChatWa: "Chat WA",
+          backToHome: "Kembali ke Beranda",
+          headerTag: "Panduan & Aturan Main",
+          pageTitle: "Alur Ticketing &amp; Syarat Ketentuan",
+          pageSubtitle: "Baca panduan lengkap alur war dan aturan main TIXCEED.ID sebelum melakukan pemesanan.",
+          pillFlow: "A. Alur Ticketing (4 Langkah)",
+          pillTnc: "B. Syarat & Ketentuan (12 Poin)",
+          secAEyebrow: "Bagian A",
+          secATitle: "Alur Ticketing",
+          stepTag1: "Persiapan",
+          stepTag2: "Sesi War",
+          stepTag3: "Pembayaran",
+          stepTag4: "Serah Terima",
+          flow1Title: "Kirim Data &amp; Persiapan",
+          flow1Item1: "Isi form data diri (nama, identitas, email) setelah jadwal dan detail event rilis.",
+          flow1Item2:
+            "<strong>Akun Ticketing:</strong> Menyesuaikan platform—bisa <em>guest checkout</em>, pakai akun tim kami, atau akun pribadimu jika diwajibkan. Data pada tiket tetap menggunakan data pribadimu.",
+          flow2Title: "Hari War (Wajib Standby)",
+          flow2Item1: "Tim kami melakukan war menggunakan datamu sesuai jadwal ticketing.",
+          flow2Item2:
+            "Pastikan HP aktif selama sesi berlangsung untuk koordinasi pembayaran/OTP <em>(kecuali memilih opsi Full Payment untuk event lokal)</em>.",
+          flow3Title: "Pembayaran Tiket &amp; Fee Jasa",
+          flow3FailTitle: "Jika Gagal",
+          flow3FailDesc:
+            "Proses selesai, <strong>bebas biaya apapun (Rp 0)</strong>. <em>(Dana Full Payment di-refund 100% maks. 3 jam setelah war)</em>.",
+          flow3StdTitle: "Jika Secured — Jalur Standar (Self Payment)",
+          flow3StdLocal:
+            "🇮🇩 <strong>Event Lokal:</strong> Admin kirim nomor VA / QRIS resmi platform, kamu bayar sendiri sebelum waktu habis.",
+          flow3StdIntl:
+            "🌏 <strong>Event Internasional:</strong> Admin membantu koordinasi pembayaran kartu (<em>Visa/Mastercard</em>) + <strong>OTP</strong> secara <em>real-time</em> saat <em>checkout</em>.",
+          flow3FullTitle: "Opsi Full Payment (Khusus Event Lokal VA/QRIS)",
+          flow3FullDesc:
+            "Bagi yang berhalangan <em>standby</em> saat war, transfer estimasi total (<strong>Harga Tiket + Admin Platform + Tax + Fee Jasa</strong>) maksimal <strong>H-12 jam</strong> sebelum war ke rekening Tixceed. Bukti pembelian dikirim setelah transaksi <em>(selisih biaya admin direkap menyusul)</em>.",
+          flow4Title: "Penyerahan Tiket &amp; Pembayaran Fee Jaswar",
+          flow4Item1:
+            "Bukti <em>booking</em> / <em>e-ticket</em> dikirim langsung ke emailmu, melalui fitur <em>transfer ticket</em>, atau serah terima penuh akun tim yang digunakan saat war.",
+          flow4Item2:
+            "<strong>Fee Jasa:</strong> Transfer ke <strong>Wise / BCA</strong> Tixceed maksimal <strong>1 jam</strong> setelah admin mengirimkan nomor rekening.",
+          secBEyebrow: "Bagian B",
+          secBTitle: "Syarat &amp; Ketentuan",
+          secBSubtitle: "Klik tiap poin di bawah untuk membaca detail ketentuannya.",
+          btnExpandAll: "Buka Semua",
+          btnCollapseAll: "Tutup Semua",
+          tnc1Title: "Tanpa DP (Jalur Standar)",
+          tnc1Desc: "Tidak ada pembayaran di muka pada jalur standar. Fee jasa dibayar setelah tiket secured.",
+          tnc2Title: "Tidak Ada Jaminan 100%",
+          tnc2Desc:
+            "Hasil war bergantung pada kompetisi, sistem penjual, dan koneksi. Kami berusaha maksimal, tapi tidak bisa menjamin hasil.",
+          tnc3Title: "Gagal = Tidak Ada Fee",
+          tnc3Desc: "Jika tiket tidak berhasil didapat, kamu tidak membayar fee jasa.",
+          tnc4Title: "Privasi &amp; Keamanan Data",
+          tnc4Desc:
+            "Tiket didaftarkan memakai data kamu. Data hanya dipakai untuk proses war event terkait, tidak dibagikan ke pihak lain, dan segera dihapus ketika ticketing selesai.",
+          tnc5Title: "Opsi Pembayaran Tiket",
+          tnc5Desc:
+            "Tersedia <strong>Self Payment</strong> (bayar sendiri via VA/QRIS resmi platform untuk lokal, atau koordinasi pembayaran kartu Visa/Mastercard + OTP secara <em>real-time</em> untuk internasional) dan <strong>Full Payment</strong> (khusus event lokal VA/QRIS, transfer estimasi total maks. H-12 jam sebelum war; selisih biaya admin/kelebihan akan dihubungi setelah ticketing selesai).",
+          tnc6Title: "Telat Bayar / OTP (Tiket Hangus)",
+          tnc6Desc:
+            "Tiket yang hangus karena terlambat bayar VA/QRIS atau terlambat memberikan kode OTP bukan tanggung jawab Tixceed; fee jasa tetap dibayar penuh.",
+          tnc7Title: "Cancel Saat Ticketing",
+          tnc7Desc:
+            "Tiket yang hangus karena customer batal menggunakan jasa kami saat proses war/checkout berlangsung bukan tanggung jawab Tixceed; fee tetap dibayarkan penuh.",
+          tnc8Title: "Batal / WTS Setelah Secured",
+          tnc8Desc:
+            "Jika customer ingin melakukan cancel/WTS tiket setelah secured, fee tetap dibayar dan tidak berlaku refund karena jasa war sudah selesai.",
+          tnc9Title: "Pemindahtanganan Tiket",
+          tnc9Desc: "Mengikuti aturan resmi penyelenggara dan platform ticketing.",
+          tnc10Title: "Perubahan Jadwal &amp; Informasi",
+          tnc10Desc:
+            "Jadwal dan informasi event mengikuti keputusan penyelenggara dan bisa berubah. Update akan diinfokan di web dan Twitter/X.",
+          tnc11Title: "Keabsahan Komunikasi",
+          tnc11Desc:
+            "Hanya hubungi kami lewat kontak resmi di web ini. Pembayaran tiket jalur standar tidak pernah ke rekening pribadi.",
+          tnc12Title: "Pembayaran Service Fee",
+          tnc12Desc: "Via <strong>Wise / Indonesian Bank (BCA)</strong> maksimal 1 jam setelah admin membagikan nomor rekening.",
+          ctaEyebrow: "Siap Lanjut?",
+          ctaBoxTitle: "Sudah paham alur dan ketentuannya?",
+          ctaBackEvents: "Kembali ke Event",
+          ctaAskAdminWa: "Tanya Admin via WA",
+          footerHoursTitle: "Jam Operasional Admin",
+          footerBackHome: "Kembali ke Beranda",
+          footerContactTitle: "Kontak &amp; Sosial Media",
+        },
+        en: {
+          navBackHome: "Home",
+          navBackHomeFull: "Back to Home",
+          navEvents: "Events",
+          navHowItWorks: "How It Works",
+          navTnc: "TnC & FAQ",
+          navChatWa: "Chat WA",
+          backToHome: "Back to Home",
+          headerTag: "Guide & Rules",
+          pageTitle: "Ticketing Flow &amp; Terms and Conditions",
+          pageSubtitle: "Read the complete ticket war guide and TIXCEED.ID rules before placing your order.",
+          pillFlow: "A. Ticketing Flow (4 Steps)",
+          pillTnc: "B. Terms & Conditions (12 Points)",
+          secAEyebrow: "Section A",
+          secATitle: "Ticketing Flow",
+          stepTag1: "Preparation",
+          stepTag2: "War Session",
+          stepTag3: "Payment",
+          stepTag4: "Handover",
+          flow1Title: "Send Data &amp; Preparation",
+          flow1Item1: "Fill out the personal data form (name, ID, email) once the event schedule and details are released.",
+          flow1Item2:
+            "<strong>Ticketing Account:</strong> Adjusted to the platform—could be <em>guest checkout</em>, our team's account, or your personal account if required. Ticket details will always use your personal data.",
+          flow2Title: "War Day (Standby Required)",
+          flow2Item1: "Our team runs the ticket war using your details according to the ticketing schedule.",
+          flow2Item2:
+            "Keep your phone active during the session for payment/OTP coordination <em>(unless choosing the Full Payment option for local events)</em>.",
+          flow3Title: "Ticket Payment &amp; Service Fee",
+          flow3FailTitle: "If Failed",
+          flow3FailDesc:
+            "Process ends, <strong>zero fees charged (Rp 0)</strong>. <em>(Full Payment funds are refunded 100% within max. 3 hours after war)</em>.",
+          flow3StdTitle: "If Secured — Standard Track (Self Payment)",
+          flow3StdLocal:
+            "🇮🇩 <strong>Local Events:</strong> Admin sends the official platform VA / QRIS number, and you pay directly before the timer expires.",
+          flow3StdIntl:
+            "🌏 <strong>International Events:</strong> Admin assists with card payment coordination (<em>Visa/Mastercard</em>) + <strong>OTP</strong> in <em>real-time</em> during <em>checkout</em>.",
+          flow3FullTitle: "Full Payment Option (Local VA/QRIS Events Only)",
+          flow3FullDesc:
+            "For those unable to <em>stand by</em> during war, transfer the estimated total (<strong>Ticket Price + Platform Admin + Tax + Service Fee</strong>) max. <strong>12 hours before war</strong> to Tixceed's account. Purchase proof is sent after checkout <em>(admin fee differences are reconciled afterward)</em>.",
+          flow4Title: "Ticket Delivery &amp; Service Fee Payment",
+          flow4Item1:
+            "Booking proof / <em>e-ticket</em> is sent directly to your email, via <em>ticket transfer</em>, or full handover of the team account used during war.",
+          flow4Item2:
+            "<strong>Service Fee:</strong> Transfer to Tixceed's <strong>Wise / BCA</strong> within max. <strong>1 hour</strong> after the admin sends the account details.",
+          secBEyebrow: "Section B",
+          secBTitle: "Terms &amp; Conditions",
+          secBSubtitle: "Click each point below to read its details.",
+          btnExpandAll: "Expand All",
+          btnCollapseAll: "Collapse All",
+          tnc1Title: "No DP (Standard Track)",
+          tnc1Desc: "No upfront payment on the standard track. Service fee is paid only after the ticket is secured.",
+          tnc2Title: "No 100% Guarantee",
+          tnc2Desc:
+            "War results depend on competition, seller systems, and connection. We give our best effort, but cannot guarantee outcomes.",
+          tnc3Title: "Failed = No Fee",
+          tnc3Desc: "If a ticket is not secured, you pay zero service fee.",
+          tnc4Title: "Privacy &amp; Data Security",
+          tnc4Desc:
+            "Tickets are registered using your data. Data is used solely for the relevant event war, never shared with third parties, and promptly deleted once ticketing ends.",
+          tnc5Title: "Ticket Payment Options",
+          tnc5Desc:
+            "Available options: <strong>Self Payment</strong> (pay yourself via official platform VA/QRIS for local events, or real-time Visa/Mastercard + OTP coordination for international events) and <strong>Full Payment</strong> (local VA/QRIS events only, transfer estimated total max. 12 hours before war; admin fee differences/excess will be settled after ticketing).",
+          tnc6Title: "Late Payment / OTP (Forfeited Ticket)",
+          tnc6Desc:
+            "Tickets forfeited due to late VA/QRIS payment or delayed OTP codes are not Tixceed's responsibility; the full service fee still applies.",
+          tnc7Title: "Cancel During Ticketing",
+          tnc7Desc:
+            "Tickets forfeited because a customer cancels our service mid-war/checkout are not Tixceed's responsibility; the full fee still applies.",
+          tnc8Title: "Cancel / WTS After Secured",
+          tnc8Desc:
+            "If a customer wishes to cancel or WTS a ticket after it is secured, the service fee remains payable and non-refundable as the war service is complete.",
+          tnc9Title: "Ticket Transferability",
+          tnc9Desc: "Follows the official rules of the event organizer and ticketing platform.",
+          tnc10Title: "Schedule &amp; Information Changes",
+          tnc10Desc:
+            "Event schedules and details follow organizer decisions and are subject to change. Updates are announced on our website and Twitter/X.",
+          tnc11Title: "Official Communication Channels",
+          tnc11Desc:
+            "Only contact us through the official channels listed on this site. Standard-track ticket payments never go to personal accounts.",
+          tnc12Title: "Service Fee Payment",
+          tnc12Desc: "Via <strong>Wise / Indonesian Bank (BCA)</strong> within max. 1 hour after the admin shares the account number.",
+          ctaEyebrow: "Ready to Proceed?",
+          ctaBoxTitle: "Already understand the flow and terms?",
+          ctaBackEvents: "Back to Events",
+          ctaAskAdminWa: "Ask Admin via WA",
+          footerHoursTitle: "Admin Operating Hours",
+          footerBackHome: "Back to Home",
+          footerContactTitle: "Contact &amp; Socials",
+        },
+      };
+
+      const langButtons = document.querySelectorAll("[data-lang-btn]");
+      const i18nElements = document.querySelectorAll("[data-i18n]");
+
+      function setLanguage(lang) {
+        document.documentElement.lang = lang;
+        const dict = translations[lang] || translations.id;
+
+        i18nElements.forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        langButtons.forEach((btn) => {
+          const isActive = btn.getAttribute("data-lang-btn") === lang;
+          btn.classList.toggle("bg-forest", isActive);
+          btn.classList.toggle("text-cream", isActive);
+          btn.classList.toggle("text-forest/70", !isActive);
+        });
+      }
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setLanguage(btn.getAttribute("data-lang-btn"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
