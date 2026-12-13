@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — TIXCEED.ID</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#FFFDF5",
+            butter: "#FFF2B4",
+            forest: "#15370D",
+            sage: "#728E6D",
+            gold: "#E5CD82",
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', "Georgia", "serif"],
+            sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+          },
+          boxShadow: {
+            editorial: "0 10px 30px -12px rgba(21, 55, 13, 0.12)",
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    body {
+      background-color: #fffdf5;
+      color: #15370d;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .bg-organic-dots {
+      background-image: radial-gradient(rgba(114, 142, 109, 0.16) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-forest overflow-x-hidden selection:bg-butter selection:text-forest min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       LOCK SCREEN (Password / PIN Admin)
+  ========================================================== -->
+  <div id="lock-screen" class="flex-1 flex items-center justify-center bg-organic-dots p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white border-2 border-forest/15 p-6 sm:p-8 shadow-editorial space-y-6">
+      <div class="flex items-center gap-3">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='14' fill='%23FFF2B4'/%3E%3Cpath d='M35 13C24.5 13 16 19.5 15 30.5C15 32.5 16.5 34 18.5 34C29.5 33 35 24.5 35 13Z' fill='%23728E6D' stroke='%2315370D' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13 35C18.5 29.5 24.5 23.5 31.5 17.5' stroke='%2315370D' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='33.5' cy='31.5' r='3.5' fill='%23E5CD82' stroke='%2315370D' stroke-width='1.8'/%3E%3C/svg%3E"
+          alt="Logo TIXCEED.ID"
+          class="w-11 h-11 rounded-xl border border-forest/15"
+        />
+        <div>
+          <span class="block font-serif font-extrabold text-xl text-forest">TIXCEED.ID</span>
+          <span class="block text-xs font-bold uppercase tracking-wider text-sage">Admin Event Panel</span>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="font-serif font-bold text-2xl text-forest">Masuk Dashboard Admin</h1>
+        <p class="text-sm text-forest/75 mt-1">
+          Masukkan PIN / Password admin untuk mengelola daftar event dan gambar.
+        </p>
+      </div>
+
+      <form id="lock-form" class="space-y-4">
+        <div>
+          <label for="admin-pin-input" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+            PIN / Password Admin
+          </label>
+          <div class="relative">
+            <input
+              id="admin-pin-input"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="Masukkan PIN admin..."
+              class="w-full rounded-xl border border-forest/20 bg-cream px-4 py-3 pr-12 text-sm font-medium text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest focus:ring-2 focus:ring-butter"
+            />
+            <button
+              id="toggle-pin-visibility"
+              type="button"
+              aria-label="Tampilkan atau sembunyikan password"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-sage hover:text-forest px-1.5 py-1"
+            >
+              Lihat
+            </button>
+          </div>
+          <p id="lock-error" class="hidden mt-2 text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
+            PIN / Password salah. Silakan coba lagi.
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-2xl bg-forest px-5 py-3.5 text-sm font-bold text-cream shadow-sm hover:bg-forest/90 transition-all"
+        >
+          Buka Dashboard
+        </button>
+      </form>
+
+      <div class="pt-2 border-t border-forest/10 flex items-center justify-between text-xs text-forest/65">
+        <a href="index.html" class="font-semibold underline underline-offset-4 hover:text-forest">
+          &larr; Kembali ke Homepage
+        </a>
+        <span>Akses Khusus Admin</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADMIN DASHBOARD (Tersembunyi sampai unlocked)
+  ========================================================== -->
+  <div id="admin-app" class="hidden flex-1 flex flex-col">
+    <!-- Sticky Navbar -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-forest/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='14' fill='%23FFF2B4'/%3E%3Cpath d='M35 13C24.5 13 16 19.5 15 30.5C15 32.5 16.5 34 18.5 34C29.5 33 35 24.5 35 13Z' fill='%23728E6D' stroke='%2315370D' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13 35C18.5 29.5 24.5 23.5 31.5 17.5' stroke='%2315370D' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='33.5' cy='31.5' r='3.5' fill='%23E5CD82' stroke='%2315370D' stroke-width='1.8'/%3E%3C/svg%3E"
+            alt="Logo TIXCEED.ID"
+            class="w-9 h-9 rounded-xl border border-forest/15"
+          />
+          <div class="leading-tight">
+            <span class="block font-serif font-extrabold text-base sm:text-lg text-forest">TIXCEED.ID</span>
+            <span class="inline-block rounded-full bg-butter px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-forest">
+              Admin Dashboard
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-full border border-forest/20 bg-white px-3.5 py-2 text-xs font-bold text-forest hover:bg-butter/60 transition-colors"
+          >
+            <span>Lihat Web</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+          <button
+            id="btn-lock-admin"
+            type="button"
+            class="rounded-full bg-forest px-3.5 py-2 text-xs font-bold text-cream hover:bg-forest/90 transition-colors"
+          >
+            Kunci
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast-banner"
+      class="fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-sm z-50 hidden rounded-2xl border px-4 py-3 text-sm font-semibold shadow-lg transition-all"
+      role="status"
+    ></div>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+      <!-- Quick Summary Strip -->
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-2xl bg-butter/65 border border-forest/15 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-forest/70">Total Event</p>
+          <p id="stat-total" class="font-serif font-extrabold text-2xl text-forest mt-1">0</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-forest/15 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-sage">Bookslot Available</p>
+          <p id="stat-available" class="font-serif font-extrabold text-2xl text-forest mt-1">0</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-forest/15 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-sage">Early Bookslot</p>
+          <p id="stat-early" class="font-serif font-extrabold text-2xl text-forest mt-1">0</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-forest/15 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-sage">Status OPEN</p>
+          <p id="stat-open" class="font-serif font-extrabold text-2xl text-forest mt-1">0</p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 1: FORM TAMBAH / EDIT EVENT
+      ========================================================== -->
+      <section id="form-section" class="rounded-2xl bg-white border border-forest/15 p-5 sm:p-8 shadow-editorial">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-forest/10">
+          <div>
+            <span id="form-mode-badge" class="inline-flex items-center rounded-full bg-butter px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-forest mb-2">
+              Mode Tambah
+            </span>
+            <h1 id="form-heading" class="font-serif font-bold text-2xl sm:text-3xl text-forest">
+              Tambah Event Konser Baru
+            </h1>
+          </div>
+          <button
+            id="btn-cancel-edit"
+            type="button"
+            class="hidden self-start sm:self-auto rounded-full border border-forest/25 px-4 py-2 text-xs font-bold text-forest hover:bg-butter/60 transition-colors"
+          >
+            Batal Edit &amp; Buat Baru
+          </button>
+        </div>
+
+        <form id="event-form" class="space-y-6">
+          <input type="hidden" id="field-id" />
+
+          <!-- Group 1: Kategori, Status & Info Utama -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label for="field-category" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Kategori Tab *
+              </label>
+              <select
+                id="field-category"
+                required
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm font-semibold text-forest focus:outline-none focus:border-forest"
+              >
+                <option value="BOOKSLOT_AVAILABLE">Bookslot Available</option>
+                <option value="EARLY_BOOKSLOT">Early Bookslot</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="field-status" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Status Slot *
+              </label>
+              <select
+                id="field-status"
+                required
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm font-semibold text-forest focus:outline-none focus:border-forest"
+              >
+                <option value="OPEN">OPEN</option>
+                <option value="WAITING_LIST">WAITING_LIST</option>
+                <option value="PENUH">PENUH</option>
+                <option value="SELESAI">SELESAI</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-1">
+              <label for="field-title" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Nama Event (Title) *
+              </label>
+              <input
+                id="field-title"
+                type="text"
+                required
+                placeholder="Contoh: NCT WISH — KUALA LUMPUR"
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              />
+            </div>
+
+            <div>
+              <label for="field-artist" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Artis
+              </label>
+              <input
+                id="field-artist"
+                type="text"
+                placeholder="Contoh: NCT WISH"
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              />
+            </div>
+
+            <div>
+              <label for="field-city-venue" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Kota &amp; Venue
+              </label>
+              <input
+                id="field-city-venue"
+                type="text"
+                placeholder="Contoh: Jakarta — ICE BSD Hall 5"
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              />
+            </div>
+
+            <div>
+              <label for="field-concert-date" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Tanggal Konser
+              </label>
+              <input
+                id="field-concert-date"
+                type="text"
+                value="MENYUSUL"
+                placeholder="MENYUSUL atau 12 Mei 2027"
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              />
+            </div>
+          </div>
+
+          <!-- Group 2: Jadwal War & Platform -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2 border-t border-forest/10">
+            <div>
+              <label for="field-presale-date" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Tanggal Presale
+              </label>
+              <input
+                id="field-presale-date"
+                type="text"
+                value="MENYUSUL"
+                placeholder="MENYUSUL"
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              />
+            </div>
+
+            <div>
+              <label for="field-war-date" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Tanggal War (General Sale)
+              </label>
+              <input
+                id="field-war-date"
+                type="text"
+                value="MENYUSUL"
+                placeholder="MENYUSUL"
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              />
+            </div>
+
+            <div>
+              <label for="field-platform" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Platform Tiket
+              </label>
+              <input
+                id="field-platform"
+                type="text"
+                placeholder="Contoh: Tiket.com / Loket / Ticketmaster"
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              />
+            </div>
+
+            <div>
+              <label for="field-slot-info" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Info Slot
+              </label>
+              <input
+                id="field-slot-info"
+                type="text"
+                placeholder="Contoh: Total 10 | Sisa 4 | Tutup H-1"
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              />
+            </div>
+
+            <div>
+              <label for="field-max-ticket" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Batas Beli / Akun
+              </label>
+              <input
+                id="field-max-ticket"
+                type="text"
+                placeholder="Contoh: Maks. 4 tiket per akun"
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              />
+            </div>
+
+            <div>
+              <label for="field-payment-method" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Metode Bayar Tiket
+              </label>
+              <input
+                id="field-payment-method"
+                type="text"
+                placeholder="Contoh: Self Payment (VA/QRIS) & Full Payment"
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              />
+            </div>
+          </div>
+
+          <!-- Group 3: Biaya, Syarat, Service Fee, Booking -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-forest/10">
+            <div>
+              <label for="field-extra-fees" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Biaya Tambahan (Extra Fees)
+              </label>
+              <input
+                id="field-extra-fees"
+                type="text"
+                placeholder="Contoh: Tax 10% + Admin Platform 5%"
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              />
+            </div>
+
+            <div>
+              <label for="field-dm-keyword" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Kata Kunci DM
+              </label>
+              <input
+                id="field-dm-keyword"
+                type="text"
+                placeholder="Contoh: BOOK NCT WISH KL"
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              />
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="field-booking-link" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Link Booking (GForm / WhatsApp)
+              </label>
+              <input
+                id="field-booking-link"
+                type="url"
+                placeholder="https://forms.gle/... atau https://wa.me/6289672005853?text=..."
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              />
+              <p class="mt-1 text-[11px] text-forest/65">
+                Jika dikosongkan, tombol booking di website otomatis diarahkan ke WhatsApp resmi Tixceed dengan nama event.
+              </p>
+            </div>
+
+            <div>
+              <label for="field-special-reqs" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Syarat Khusus
+              </label>
+              <textarea
+                id="field-special-reqs"
+                rows="4"
+                placeholder="Contoh: Wajib punya membership Weverse aktif sebelum tanggal..."
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="field-fee-list" class="block text-xs font-bold uppercase tracking-wider text-forest/80 mb-1.5">
+                Rincian Rate Service Fee (Per Kategori Tiket)
+              </label>
+              <textarea
+                id="field-fee-list"
+                rows="4"
+                placeholder="Contoh (pakai IDR ...K agar auto-convert kurs luar negeri):&#10;VIP Soundcheck: IDR 350K / tiket&#10;CAT 1: IDR 250K / tiket&#10;CAT 2-3: IDR 200K / tiket"
+                class="w-full rounded-xl border border-forest/20 bg-cream px-3.5 py-2.5 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Group 4: Upload Poster & Seatplan ke Supabase Storage -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-forest/10">
+            <!-- Poster Upload -->
+            <div class="rounded-2xl bg-butter/30 border border-forest/15 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="file-poster" class="text-xs font-bold uppercase tracking-wider text-forest">
+                  Upload Gambar Poster
+                </label>
+                <span class="text-[11px] font-semibold text-sage">Bucket: event-assets</span>
+              </div>
+              <input
+                id="file-poster"
+                type="file"
+                accept="image/*"
+                class="block w-full text-xs text-forest file:mr-3 file:rounded-xl file:border-0 file:bg-forest file:px-3.5 file:py-2 file:text-xs file:font-bold file:text-cream hover:file:bg-forest/90 cursor-pointer"
+              />
+              <input
+                id="field-poster-url"
+                type="url"
+                placeholder="URL poster otomatis terisi setelah upload (atau tempel URL)"
+                class="w-full rounded-xl border border-forest/15 bg-white px-3 py-2 text-xs text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              />
+              <div id="preview-poster-wrap" class="hidden relative rounded-xl overflow-hidden border border-forest/15 bg-white">
+                <img id="preview-poster-img" src="" alt="Preview Poster" class="w-full h-36 object-cover" />
+                <button
+                  type="button"
+                  id="clear-poster-btn"
+                  class="absolute top-2 right-2 rounded-full bg-forest/85 px-2.5 py-1 text-[10px] font-bold text-cream hover:bg-forest"
+                >
+                  Hapus Gambar
+                </button>
+              </div>
+            </div>
+
+            <!-- Seatplan Upload -->
+            <div class="rounded-2xl bg-sage/10 border border-sage/30 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="file-seatplan" class="text-xs font-bold uppercase tracking-wider text-forest">
+                  Upload Gambar Seatplan
+                </label>
+                <span class="text-[11px] font-semibold text-sage">Kosong = MENYUSUL</span>
+              </div>
+              <input
+                id="file-seatplan"
+                type="file"
+                accept="image/*"
+                class="block w-full text-xs text-forest file:mr-3 file:rounded-xl file:border-0 file:bg-forest file:px-3.5 file:py-2 file:text-xs file:font-bold file:text-cream hover:file:bg-forest/90 cursor-pointer"
+              />
+              <input
+                id="field-seatplan-url"
+                type="url"
+                placeholder="URL seatplan otomatis terisi setelah upload (atau tempel URL)"
+                class="w-full rounded-xl border border-forest/15 bg-white px-3 py-2 text-xs text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+              />
+              <div id="preview-seatplan-wrap" class="hidden relative rounded-xl overflow-hidden border border-forest/15 bg-white">
+                <img id="preview-seatplan-img" src="" alt="Preview Seatplan" class="w-full h-36 object-contain bg-cream" />
+                <button
+                  type="button"
+                  id="clear-seatplan-btn"
+                  class="absolute top-2 right-2 rounded-full bg-forest/85 px-2.5 py-1 text-[10px] font-bold text-cream hover:bg-forest"
+                >
+                  Hapus Gambar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+            <button
+              id="btn-submit-event"
+              type="submit"
+              class="inline-flex items-center justify-center gap-2 rounded-2xl bg-forest px-7 py-3.5 text-sm font-bold text-cream shadow-editorial hover:bg-forest/90 transition-all disabled:opacity-60"
+            >
+              <span id="submit-btn-text">Simpan Event</span>
+            </button>
+            <button
+              id="btn-reset-form"
+              type="button"
+              class="rounded-2xl border border-forest/20 px-5 py-3.5 text-sm font-bold text-forest hover:bg-butter/50 transition-colors"
+            >
+              Reset Form
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- =========================================================
+           SECTION 2: DAFTAR EVENT AKTIF
+      ========================================================== -->
+      <section class="space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-sage">Database Supabase</span>
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest">
+              Daftar Event Aktif
+            </h2>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <!-- Category Filter -->
+            <div class="inline-flex rounded-xl bg-butter/60 border border-forest/15 p-1 text-xs font-bold">
+              <button type="button" data-admin-filter="ALL" class="admin-filter-btn px-3 py-1.5 rounded-lg bg-forest text-cream">
+                Semua
+              </button>
+              <button type="button" data-admin-filter="BOOKSLOT_AVAILABLE" class="admin-filter-btn px-3 py-1.5 rounded-lg text-forest/75">
+                Available
+              </button>
+              <button type="button" data-admin-filter="EARLY_BOOKSLOT" class="admin-filter-btn px-3 py-1.5 rounded-lg text-forest/75">
+                Early
+              </button>
+            </div>
+
+            <!-- Search Input -->
+            <input
+              id="admin-search"
+              type="search"
+              placeholder="Cari nama event / artis..."
+              class="rounded-xl border border-forest/20 bg-white px-3.5 py-2 text-xs font-medium text-forest placeholder:text-forest/45 focus:outline-none focus:border-forest"
+            />
+
+            <button
+              id="btn-refresh-events"
+              type="button"
+              class="rounded-xl border border-forest/20 bg-white px-3.5 py-2 text-xs font-bold text-forest hover:bg-butter/60 transition-colors"
+            >
+              Refresh
+            </button>
+          </div>
+        </div>
+
+        <!-- Event List Grid -->
+        <div id="admin-events-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <div class="md:col-span-2 rounded-2xl border border-forest/10 bg-white p-8 text-center text-sm text-forest/70">
+            Memuat data event dari Supabase...
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT (Auth Lock, Supabase CRUD & Storage)
+  ========================================================== -->
+  <script>
+    (function () {
+      // -------------------------------------------------------
+      // KONFIGURASI SUPABASE & ADMIN PIN
+      // -------------------------------------------------------
+      const SUPABASE_URL = "https://tvktvwuovuachdivbhet.supabase.co";
+      const SUPABASE_ANON_KEY = "sb_publishable_uoGblj9rbSycQFQQTpe-AQ_Wp-VCb38";
+      const STORAGE_BUCKET = "event-assets";
+
+      // Ubah PIN admin di sini sebelum deploy ke production
+      const ADMIN_PIN = "kapeyeuu2-";
+      const AUTH_SESSION_KEY = "tixceed_admin_unlocked";
+
+      const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      // -------------------------------------------------------
+      // DOM ELEMENTS
+      // -------------------------------------------------------
+      const lockScreen = document.getElementById("lock-screen");
+      const adminApp = document.getElementById("admin-app");
+      const lockForm = document.getElementById("lock-form");
+      const pinInput = document.getElementById("admin-pin-input");
+      const togglePinBtn = document.getElementById("toggle-pin-visibility");
+      const lockError = document.getElementById("lock-error");
+      const lockAdminBtn = document.getElementById("btn-lock-admin");
+
+      const toastBanner = document.getElementById("toast-banner");
+      const statTotal = document.getElementById("stat-total");
+      const statAvailable = document.getElementById("stat-available");
+      const statEarly = document.getElementById("stat-early");
+      const statOpen = document.getElementById("stat-open");
+
+      const eventForm = document.getElementById("event-form");
+      const formModeBadge = document.getElementById("form-mode-badge");
+      const formHeading = document.getElementById("form-heading");
+      const cancelEditBtn = document.getElementById("btn-cancel-edit");
+      const resetFormBtn = document.getElementById("btn-reset-form");
+      const submitBtn = document.getElementById("btn-submit-event");
+      const submitBtnText = document.getElementById("submit-btn-text");
+
+      const fieldId = document.getElementById("field-id");
+      const fieldCategory = document.getElementById("field-category");
+      const fieldStatus = document.getElementById("field-status");
+      const fieldTitle = document.getElementById("field-title");
+      const fieldArtist = document.getElementById("field-artist");
+      const fieldCityVenue = document.getElementById("field-city-venue");
+      const fieldConcertDate = document.getElementById("field-concert-date");
+      const fieldPresaleDate = document.getElementById("field-presale-date");
+      const fieldWarDate = document.getElementById("field-war-date");
+      const fieldPlatform = document.getElementById("field-platform");
+      const fieldSlotInfo = document.getElementById("field-slot-info");
+      const fieldMaxTicket = document.getElementById("field-max-ticket");
+      const fieldPaymentMethod = document.getElementById("field-payment-method");
+      const fieldExtraFees = document.getElementById("field-extra-fees");
+      const fieldDmKeyword = document.getElementById("field-dm-keyword");
+      const fieldBookingLink = document.getElementById("field-booking-link");
+      const fieldSpecialReqs = document.getElementById("field-special-reqs");
+      const fieldFeeList = document.getElementById("field-fee-list");
+
+      const filePoster = document.getElementById("file-poster");
+      const fieldPosterUrl = document.getElementById("field-poster-url");
+      const previewPosterWrap = document.getElementById("preview-poster-wrap");
+      const previewPosterImg = document.getElementById("preview-poster-img");
+      const clearPosterBtn = document.getElementById("clear-poster-btn");
+
+      const fileSeatplan = document.getElementById("file-seatplan");
+      const fieldSeatplanUrl = document.getElementById("field-seatplan-url");
+      const previewSeatplanWrap = document.getElementById("preview-seatplan-wrap");
+      const previewSeatplanImg = document.getElementById("preview-seatplan-img");
+      const clearSeatplanBtn = document.getElementById("clear-seatplan-btn");
+
+      const eventsListEl = document.getElementById("admin-events-list");
+      const filterBtns = document.querySelectorAll(".admin-filter-btn");
+      const searchInput = document.getElementById("admin-search");
+      const refreshBtn = document.getElementById("btn-refresh-events");
+
+      let allEvents = [];
+      let currentFilter = "ALL";
+      let toastTimer = null;
+
+      // -------------------------------------------------------
+      // HELPERS
+      // -------------------------------------------------------
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function sanitizeUrl(url) {
+        if (!url) return "";
+        const trimmed = String(url).trim();
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return "";
+      }
+
+      function showToast(message, type = "success") {
+        if (toastTimer) clearTimeout(toastTimer);
+        toastBanner.textContent = message;
+        toastBanner.className =
+          "fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-sm z-50 rounded-2xl border px-4 py-3 text-sm font-semibold shadow-lg transition-all";
+        if (type === "error") {
+          toastBanner.classList.add("bg-red-50", "border-red-300", "text-red-800");
+        } else {
+          toastBanner.classList.add("bg-forest", "border-butter/30", "text-butter");
+        }
+        toastBanner.classList.remove("hidden");
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.add("hidden");
+        }, 4000);
+      }
+
+      // -------------------------------------------------------
+      // 1. LOCK SCREEN LOGIC
+      // -------------------------------------------------------
+      function unlockAdmin() {
+        sessionStorage.setItem(AUTH_SESSION_KEY, "1");
+        lockScreen.classList.add("hidden");
+        adminApp.classList.remove("hidden");
+        fetchEvents();
+      }
+
+      function lockAdmin() {
+        sessionStorage.removeItem(AUTH_SESSION_KEY);
+        adminApp.classList.add("hidden");
+        lockScreen.classList.remove("hidden");
+        pinInput.value = "";
+        lockError.classList.add("hidden");
+      }
+
+      if (sessionStorage.getItem(AUTH_SESSION_KEY) === "1") {
+        unlockAdmin();
+      }
+
+      togglePinBtn.addEventListener("click", () => {
+        const isPassword = pinInput.type === "password";
+        pinInput.type = isPassword ? "text" : "password";
+        togglePinBtn.textContent = isPassword ? "Sembunyi" : "Lihat";
+      });
+
+      lockForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (pinInput.value === ADMIN_PIN) {
+          lockError.classList.add("hidden");
+          unlockAdmin();
+        } else {
+          lockError.classList.remove("hidden");
+          pinInput.focus();
+        }
+      });
+
+      lockAdminBtn.addEventListener("click", lockAdmin);
+
+      // -------------------------------------------------------
+      // 2. IMAGE PREVIEW & SUPABASE STORAGE UPLOAD
+      // -------------------------------------------------------
+      function updatePreview(type, url) {
+        const cleanUrl = sanitizeUrl(url);
+        if (type === "poster") {
+          previewPosterImg.src = cleanUrl;
+          previewPosterWrap.classList.toggle("hidden", !cleanUrl);
+        } else {
+          previewSeatplanImg.src = cleanUrl;
+          previewSeatplanWrap.classList.toggle("hidden", !cleanUrl);
+        }
+      }
+
+      fieldPosterUrl.addEventListener("input", () => updatePreview("poster", fieldPosterUrl.value));
+      fieldSeatplanUrl.addEventListener("input", () => updatePreview("seatplan", fieldSeatplanUrl.value));
+
+      clearPosterBtn.addEventListener("click", () => {
+        fieldPosterUrl.value = "";
+        filePoster.value = "";
+        updatePreview("poster", "");
+      });
+
+      clearSeatplanBtn.addEventListener("click", () => {
+        fieldSeatplanUrl.value = "";
+        fileSeatplan.value = "";
+        updatePreview("seatplan", "");
+      });
+
+      async function uploadImageToStorage(file, folder) {
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const filePath = `${folder}/${Date.now()}-${safeName}`;
+
+        const { error: uploadError } = await supabaseClient.storage
+          .from(STORAGE_BUCKET)
+          .upload(filePath, file, { cacheControl: "3600", upsert: false });
+
+        if (uploadError) {
+          throw uploadError;
+        }
+
+        const { data } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
+        return data.publicUrl;
+      }
+
+      filePoster.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          showToast("Mengupload poster ke Supabase Storage...");
+          const publicUrl = await uploadImageToStorage(file, "posters");
+          fieldPosterUrl.value = publicUrl;
+          updatePreview("poster", publicUrl);
+          showToast("Poster berhasil diupload!");
+        } catch (err) {
+          console.error(err);
+          showToast("Gagal upload poster: " + (err.message || "Periksa bucket event-assets"), "error");
+        }
+      });
+
+      fileSeatplan.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          showToast("Mengupload seatplan ke Supabase Storage...");
+          const publicUrl = await uploadImageToStorage(file, "seatplans");
+          fieldSeatplanUrl.value = publicUrl;
+          updatePreview("seatplan", publicUrl);
+          showToast("Seatplan berhasil diupload!");
+        } catch (err) {
+          console.error(err);
+          showToast("Gagal upload seatplan: " + (err.message || "Periksa bucket event-assets"), "error");
+        }
+      });
+
+      // -------------------------------------------------------
+      // 3. FORM MODE (TAMBAH / EDIT / RESET)
+      // -------------------------------------------------------
+      function resetForm() {
+        eventForm.reset();
+        fieldId.value = "";
+        fieldCategory.value = "BOOKSLOT_AVAILABLE";
+        fieldStatus.value = "OPEN";
+        fieldConcertDate.value = "MENYUSUL";
+        fieldPresaleDate.value = "MENYUSUL";
+        fieldWarDate.value = "MENYUSUL";
+        updatePreview("poster", "");
+        updatePreview("seatplan", "");
+
+        formModeBadge.textContent = "Mode Tambah";
+        formModeBadge.classList.remove("bg-gold");
+        formModeBadge.classList.add("bg-butter");
+        formHeading.textContent = "Tambah Event Konser Baru";
+        submitBtnText.textContent = "Simpan Event";
+        cancelEditBtn.classList.add("hidden");
+      }
+
+      function populateFormForEdit(ev) {
+        fieldId.value = ev.id;
+        fieldCategory.value = ev.category || "EARLY_BOOKSLOT";
+        fieldStatus.value = ev.status || "OPEN";
+        fieldTitle.value = ev.title || "";
+        fieldArtist.value = ev.artist || "";
+        fieldCityVenue.value = ev.city_venue || "";
+        fieldConcertDate.value = ev.concert_date || "MENYUSUL";
+        fieldPresaleDate.value = ev.presale_date || "MENYUSUL";
+        fieldWarDate.value = ev.war_date || "MENYUSUL";
+        fieldPlatform.value = ev.platform || "";
+        fieldSlotInfo.value = ev.slot_info || "";
+        fieldMaxTicket.value = ev.max_ticket || "";
+        fieldPaymentMethod.value = ev.payment_method || "";
+        fieldExtraFees.value = ev.extra_fees || "";
+        fieldDmKeyword.value = ev.dm_keyword || "";
+        fieldBookingLink.value = ev.booking_link || "";
+        fieldSpecialReqs.value = ev.special_reqs || "";
+        fieldFeeList.value = ev.fee_list || "";
+        fieldPosterUrl.value = ev.poster_url || "";
+        fieldSeatplanUrl.value = ev.seatplan_url || "";
+
+        updatePreview("poster", ev.poster_url || "");
+        updatePreview("seatplan", ev.seatplan_url || "");
+
+        formModeBadge.textContent = "Mode Edit";
+        formModeBadge.classList.remove("bg-butter");
+        formModeBadge.classList.add("bg-gold");
+        formHeading.textContent = `Edit Event: ${ev.title}`;
+        submitBtnText.textContent = "Update Event";
+        cancelEditBtn.classList.remove("hidden");
+
+        document.getElementById("form-section").scrollIntoView({ behavior: "smooth" });
+      }
+
+      cancelEditBtn.addEventListener("click", resetForm);
+      resetFormBtn.addEventListener("click", resetForm);
+
+      // -------------------------------------------------------
+      // 4. CREATE / UPDATE EVENT
+      // -------------------------------------------------------
+      eventForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        const isEditing = Boolean(fieldId.value);
+        submitBtnText.textContent = isEditing ? "Menyimpan Perubahan..." : "Menyimpan Event...";
+
+        try {
+          // Jika admin memilih file tapi belum sempat auto-upload selesai, pastikan upload dulu
+          if (filePoster.files?.[0] && !fieldPosterUrl.value) {
+            fieldPosterUrl.value = await uploadImageToStorage(filePoster.files[0], "posters");
+          }
+          if (fileSeatplan.files?.[0] && !fieldSeatplanUrl.value) {
+            fieldSeatplanUrl.value = await uploadImageToStorage(fileSeatplan.files[0], "seatplans");
+          }
+
+          const payload = {
+            category: fieldCategory.value,
+            status: fieldStatus.value,
+            title: fieldTitle.value.trim(),
+            artist: fieldArtist.value.trim() || null,
+            city_venue: fieldCityVenue.value.trim() || null,
+            concert_date: fieldConcertDate.value.trim() || "MENYUSUL",
+            presale_date: fieldPresaleDate.value.trim() || "MENYUSUL",
+            war_date: fieldWarDate.value.trim() || "MENYUSUL",
+            platform: fieldPlatform.value.trim() || null,
+            slot_info: fieldSlotInfo.value.trim() || null,
+            max_ticket: fieldMaxTicket.value.trim() || null,
+            payment_method: fieldPaymentMethod.value.trim() || null,
+            extra_fees: fieldExtraFees.value.trim() || null,
+            special_reqs: fieldSpecialReqs.value.trim() || null,
+            fee_list: fieldFeeList.value.trim() || null,
+            dm_keyword: fieldDmKeyword.value.trim() || null,
+            booking_link: fieldBookingLink.value.trim() || null,
+            poster_url: fieldPosterUrl.value.trim() || null,
+            seatplan_url: fieldSeatplanUrl.value.trim() || null,
+          };
+
+          let result;
+          if (isEditing) {
+            result = await supabaseClient
+              .from("events")
+              .update(payload)
+              .eq("id", fieldId.value)
+              .select();
+          } else {
+            result = await supabaseClient.from("events").insert([payload]).select();
+          }
+
+          if (result.error) throw result.error;
+
+          showToast(isEditing ? "Event berhasil diperbarui!" : "Event baru berhasil ditambahkan!");
+          resetForm();
+          await fetchEvents();
+        } catch (err) {
+          console.error(err);
+          showToast("Gagal menyimpan event: " + (err.message || "Terjadi kesalahan"), "error");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtnText.textContent = fieldId.value ? "Update Event" : "Simpan Event";
+        }
+      });
+
+      // -------------------------------------------------------
+      // 5. READ, MOVE CATEGORY, DELETE EVENTS
+      // -------------------------------------------------------
+      async function fetchEvents() {
+        try {
+          const { data, error } = await supabaseClient
+            .from("events")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+          if (error) throw error;
+
+          allEvents = data || [];
+          updateStats();
+          renderAdminEvents();
+        } catch (err) {
+          console.error(err);
+          eventsListEl.innerHTML = `
+            <div class="md:col-span-2 rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-800">
+              <p class="font-bold mb-1">Gagal memuat tabel <code>events</code> dari Supabase.</p>
+              <p class="text-xs">${escapeHtml(err.message || "Pastikan SQL schema & RLS policy sudah dijalankan.")}</p>
+            </div>
+          `;
+        }
+      }
+
+      function updateStats() {
+        statTotal.textContent = allEvents.length;
+        statAvailable.textContent = allEvents.filter((e) => e.category === "BOOKSLOT_AVAILABLE").length;
+        statEarly.textContent = allEvents.filter((e) => e.category === "EARLY_BOOKSLOT").length;
+        statOpen.textContent = allEvents.filter((e) => e.status === "OPEN").length;
+      }
+
+      function statusBadgeClass(status) {
+        switch (status) {
+          case "OPEN":
+            return "bg-forest text-cream";
+          case "WAITING_LIST":
+            return "bg-gold text-forest";
+          case "PENUH":
+            return "bg-red-100 text-red-800 border border-red-200";
+          case "SELESAI":
+          default:
+            return "bg-sage/20 text-forest/75";
+        }
+      }
+
+      function renderAdminEvents() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        const filtered = allEvents.filter((ev) => {
+          const matchCategory = currentFilter === "ALL" || ev.category === currentFilter;
+          const matchSearch =
+            !keyword ||
+            (ev.title && ev.title.toLowerCase().includes(keyword)) ||
+            (ev.artist && ev.artist.toLowerCase().includes(keyword)) ||
+            (ev.city_venue && ev.city_venue.toLowerCase().includes(keyword));
+          return matchCategory && matchSearch;
+        });
+
+        if (filtered.length === 0) {
+          eventsListEl.innerHTML = `
+            <div class="md:col-span-2 rounded-2xl border-2 border-dashed border-sage/40 bg-white p-8 text-center text-sm text-forest/70">
+              Belum ada event pada filter ini.
+            </div>
+          `;
+          return;
+        }
+
+        eventsListEl.innerHTML = filtered
+          .map((ev) => {
+            const poster = sanitizeUrl(ev.poster_url);
+            const isAvailable = ev.category === "BOOKSLOT_AVAILABLE";
+            const nextCategoryLabel = isAvailable ? "Pindah ke Early" : "Pindah ke Available";
+
+            return `
+              <article class="rounded-2xl bg-white border border-forest/15 overflow-hidden shadow-sm flex flex-col justify-between">
+                <div class="p-4 sm:p-5 flex gap-4">
+                  <!-- Poster Thumbnail -->
+                  <div class="w-20 h-24 rounded-xl overflow-hidden shrink-0 border border-forest/15 bg-gradient-to-br from-sage/35 to-gold/45 flex items-center justify-center">
+                    ${
+                      poster
+                        ? `<img src="${escapeHtml(poster)}" alt="${escapeHtml(ev.title)}" class="w-full h-full object-cover" />`
+                        : `<span class="text-[10px] font-bold text-forest/65 text-center px-1">No Poster</span>`
+                    }
+                  </div>
+
+                  <!-- Event Info -->
+                  <div class="flex-1 min-w-0 space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${statusBadgeClass(ev.status)}">
+                        ${escapeHtml(ev.status)}
+                      </span>
+                      <span class="rounded-full bg-butter px-2.5 py-0.5 text-[10px] font-bold text-forest border border-forest/10">
+                        ${isAvailable ? "Bookslot Available" : "Early Bookslot"}
+                      </span>
+                    </div>
+
+                    <h3 class="font-serif font-bold text-lg text-forest leading-snug truncate">
+                      ${escapeHtml(ev.title)}
+                    </h3>
+
+                    <p class="text-xs text-forest/75 truncate">
+                      ${escapeHtml([ev.artist, ev.city_venue].filter(Boolean).join(" • ") || "Detail artis/venue belum diisi")}
+                    </p>
+
+                    <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-forest/70 pt-0.5">
+                      <span>War: <strong class="text-forest">${escapeHtml(ev.war_date || "MENYUSUL")}</strong></span>
+                      ${ev.slot_info ? `<span>Slot: <strong class="text-forest">${escapeHtml(ev.slot_info)}</strong></span>` : ""}
+                      <span>Seatplan: <strong class="text-forest">${ev.seatplan_url ? "Ada" : "MENYUSUL"}</strong></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Quick Action Bar -->
+                <div class="bg-cream border-t border-forest/10 px-4 py-3 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    data-action="edit"
+                    data-id="${escapeHtml(ev.id)}"
+                    class="rounded-xl bg-forest px-3.5 py-1.5 text-xs font-bold text-cream hover:bg-forest/90 transition-colors"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    data-action="move"
+                    data-id="${escapeHtml(ev.id)}"
+                    class="rounded-xl border border-forest/20 bg-white px-3 py-1.5 text-xs font-bold text-forest hover:bg-butter/60 transition-colors"
+                  >
+                    ${nextCategoryLabel}
+                  </button>
+                  <button
+                    type="button"
+                    data-action="delete"
+                    data-id="${escapeHtml(ev.id)}"
+                    class="ml-auto rounded-xl border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-100 transition-colors"
+                  >
+                    Hapus
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      eventsListEl.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-action");
+        const id = btn.getAttribute("data-id");
+        const targetEvent = allEvents.find((ev) => String(ev.id) === String(id));
+        if (!targetEvent) return;
+
+        if (action === "edit") {
+          populateFormForEdit(targetEvent);
+        } else if (action === "move") {
+          const newCategory =
+            targetEvent.category === "BOOKSLOT_AVAILABLE" ? "EARLY_BOOKSLOT" : "BOOKSLOT_AVAILABLE";
+          try {
+            const { error } = await supabaseClient
+              .from("events")
+              .update({ category: newCategory })
+              .eq("id", id);
+            if (error) throw error;
+            showToast(
+              `Event "${targetEvent.title}" dipindah ke ${
+                newCategory === "BOOKSLOT_AVAILABLE" ? "Bookslot Available" : "Early Bookslot"
+              }.`
+            );
+            await fetchEvents();
+          } catch (err) {
+            console.error(err);
+            showToast("Gagal memindahkan kategori: " + err.message, "error");
+          }
+        } else if (action === "delete") {
+          const confirmed = window.confirm(`Hapus event "${targetEvent.title}" secara permanen?`);
+          if (!confirmed) return;
+          try {
+            const { error } = await supabaseClient.from("events").delete().eq("id", id);
+            if (error) throw error;
+            if (fieldId.value === id) resetForm();
+            showToast(`Event "${targetEvent.title}" berhasil dihapus.`);
+            await fetchEvents();
+          } catch (err) {
+            console.error(err);
+            showToast("Gagal menghapus event: " + err.message, "error");
+          }
+        }
+      });
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.getAttribute("data-admin-filter");
+          filterBtns.forEach((b) => {
+            const active = b.getAttribute("data-admin-filter") === currentFilter;
+            b.classList.toggle("bg-forest", active);
+            b.classList.toggle("text-cream", active);
+            b.classList.toggle("text-forest/75", !active);
+          });
+          renderAdminEvents();
+        });
+      });
+
+      searchInput.addEventListener("input", renderAdminEvents);
+      refreshBtn.addEventListener("click", fetchEvents);
+    })();
+  </script>
+</body>
+</html>
