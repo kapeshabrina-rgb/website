@@ -198,6 +198,35 @@
         </div>
       </section>
 
+      <!-- Admin Section Tabs -->
+      <div
+        class="inline-flex w-full sm:w-auto rounded-2xl bg-butter/65 border border-forest/15 p-1.5"
+        role="tablist"
+        aria-label="Menu Admin"
+      >
+        <button
+          id="admin-tab-events"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="admin-main-tab flex-1 sm:flex-initial px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-forest text-cream shadow-sm"
+        >
+          Kelola Event
+        </button>
+        <button
+          id="admin-tab-proof"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="admin-main-tab flex-1 sm:flex-initial px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-forest/75 hover:text-forest"
+        >
+          Secured Ticket Proof &amp; Socials
+        </button>
+      </div>
+
+      <!-- TAB PANEL 1: KELOLA EVENT -->
+      <div id="admin-panel-events" class="space-y-10">
+
       <!-- =========================================================
            SECTION 1: FORM TAMBAH / EDIT EVENT
       ========================================================== -->
@@ -587,6 +616,249 @@
           </div>
         </div>
       </section>
+      </div>
+
+      <!-- =========================================================
+           TAB PANEL 2: SECURED TICKET PROOF & SOCIALS
+      ========================================================== -->
+      <div id="admin-panel-proof" class="hidden space-y-6">
+        <section class="rounded-2xl bg-white border border-forest/15 p-5 sm:p-8 shadow-editorial">
+          <div class="pb-5 mb-6 border-b border-forest/10">
+            <span class="inline-flex items-center rounded-full bg-butter px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-forest mb-2">
+              Track Record &amp; Sosmed
+            </span>
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest">
+              Secured Ticket Proof &amp; Socials
+            </h2>
+            <p class="text-xs sm:text-sm text-forest/75 mt-1">
+              Kelola username/link Instagram &amp; X (Twitter) serta 4 slot foto bukti tiket secured yang tampil di halaman utama.
+            </p>
+          </div>
+
+          <form id="site-settings-form" class="space-y-8">
+            <!-- Social Media Handles & URLs -->
+            <div class="space-y-4">
+              <h3 class="text-xs font-extrabold uppercase tracking-widest text-sage">
+                Akun Sosial Media
+              </h3>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- X (Twitter) -->
+                <div class="rounded-2xl bg-cream border border-forest/15 p-4 space-y-3">
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-forest">X (Twitter)</p>
+                  <div>
+                    <label for="setting-x-handle" class="block text-[11px] font-bold text-forest/75 mb-1">
+                      Username X (contoh: @usernamebaru)
+                    </label>
+                    <input
+                      id="setting-x-handle"
+                      type="text"
+                      required
+                      placeholder="@bookouet"
+                      class="w-full rounded-xl border border-forest/20 bg-white px-3.5 py-2.5 text-sm font-semibold text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+                    />
+                  </div>
+                  <div>
+                    <label for="setting-x-url" class="block text-[11px] font-bold text-forest/75 mb-1">
+                      Link Profil X
+                    </label>
+                    <input
+                      id="setting-x-url"
+                      type="url"
+                      required
+                      placeholder="https://x.com/usernamebaru"
+                      class="w-full rounded-xl border border-forest/20 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+                    />
+                  </div>
+                </div>
+
+                <!-- Instagram -->
+                <div class="rounded-2xl bg-cream border border-forest/15 p-4 space-y-3">
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-forest">Instagram</p>
+                  <div>
+                    <label for="setting-ig-handle" class="block text-[11px] font-bold text-forest/75 mb-1">
+                      Username Instagram (contoh: @tixceed.id)
+                    </label>
+                    <input
+                      id="setting-ig-handle"
+                      type="text"
+                      required
+                      placeholder="@tixceed.id"
+                      class="w-full rounded-xl border border-forest/20 bg-white px-3.5 py-2.5 text-sm font-semibold text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+                    />
+                  </div>
+                  <div>
+                    <label for="setting-ig-url" class="block text-[11px] font-bold text-forest/75 mb-1">
+                      Link Profil Instagram
+                    </label>
+                    <input
+                      id="setting-ig-url"
+                      type="url"
+                      required
+                      placeholder="https://www.instagram.com/tixceed.id"
+                      class="w-full rounded-xl border border-forest/20 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Upload Slots Proof -->
+            <div class="space-y-4 pt-2 border-t border-forest/10">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-xs font-extrabold uppercase tracking-widest text-sage">
+                  4 Slot Foto Bukti Secured (Bucket: event-assets)
+                </h3>
+                <span class="text-[11px] text-forest/65">Kosongkan slot untuk menampilkan placeholder di homepage</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Slot #01 -->
+                <div class="rounded-2xl bg-butter/25 border border-forest/15 p-4 space-y-3 flex flex-col justify-between">
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <span class="font-serif font-bold text-sm text-forest">Slot #01</span>
+                      <span class="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-sage border border-forest/10">Proof 1</span>
+                    </div>
+                    <input
+                      id="file-proof-1"
+                      type="file"
+                      accept="image/*"
+                      data-proof-file="1"
+                      class="block w-full text-[11px] text-forest file:mr-2 file:rounded-xl file:border-0 file:bg-forest file:px-3 file:py-1.5 file:text-[11px] file:font-bold file:text-cream hover:file:bg-forest/90 cursor-pointer"
+                    />
+                    <input
+                      id="setting-proof-1-url"
+                      type="url"
+                      placeholder="URL foto Slot #01..."
+                      class="w-full rounded-xl border border-forest/15 bg-white px-3 py-1.5 text-[11px] text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+                    />
+                  </div>
+                  <div id="preview-proof-1-wrap" class="hidden relative rounded-xl overflow-hidden border border-forest/15 bg-white aspect-[4/5]">
+                    <img id="preview-proof-1-img" src="" alt="Preview Proof #01" class="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      data-clear-proof="1"
+                      class="absolute top-2 right-2 rounded-full bg-forest/85 px-2.5 py-1 text-[10px] font-bold text-cream hover:bg-forest"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Slot #02 -->
+                <div class="rounded-2xl bg-butter/25 border border-forest/15 p-4 space-y-3 flex flex-col justify-between">
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <span class="font-serif font-bold text-sm text-forest">Slot #02</span>
+                      <span class="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-sage border border-forest/10">Proof 2</span>
+                    </div>
+                    <input
+                      id="file-proof-2"
+                      type="file"
+                      accept="image/*"
+                      data-proof-file="2"
+                      class="block w-full text-[11px] text-forest file:mr-2 file:rounded-xl file:border-0 file:bg-forest file:px-3 file:py-1.5 file:text-[11px] file:font-bold file:text-cream hover:file:bg-forest/90 cursor-pointer"
+                    />
+                    <input
+                      id="setting-proof-2-url"
+                      type="url"
+                      placeholder="URL foto Slot #02..."
+                      class="w-full rounded-xl border border-forest/15 bg-white px-3 py-1.5 text-[11px] text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+                    />
+                  </div>
+                  <div id="preview-proof-2-wrap" class="hidden relative rounded-xl overflow-hidden border border-forest/15 bg-white aspect-[4/5]">
+                    <img id="preview-proof-2-img" src="" alt="Preview Proof #02" class="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      data-clear-proof="2"
+                      class="absolute top-2 right-2 rounded-full bg-forest/85 px-2.5 py-1 text-[10px] font-bold text-cream hover:bg-forest"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Slot #03 -->
+                <div class="rounded-2xl bg-butter/25 border border-forest/15 p-4 space-y-3 flex flex-col justify-between">
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <span class="font-serif font-bold text-sm text-forest">Slot #03</span>
+                      <span class="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-sage border border-forest/10">Proof 3</span>
+                    </div>
+                    <input
+                      id="file-proof-3"
+                      type="file"
+                      accept="image/*"
+                      data-proof-file="3"
+                      class="block w-full text-[11px] text-forest file:mr-2 file:rounded-xl file:border-0 file:bg-forest file:px-3 file:py-1.5 file:text-[11px] file:font-bold file:text-cream hover:file:bg-forest/90 cursor-pointer"
+                    />
+                    <input
+                      id="setting-proof-3-url"
+                      type="url"
+                      placeholder="URL foto Slot #03..."
+                      class="w-full rounded-xl border border-forest/15 bg-white px-3 py-1.5 text-[11px] text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+                    />
+                  </div>
+                  <div id="preview-proof-3-wrap" class="hidden relative rounded-xl overflow-hidden border border-forest/15 bg-white aspect-[4/5]">
+                    <img id="preview-proof-3-img" src="" alt="Preview Proof #03" class="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      data-clear-proof="3"
+                      class="absolute top-2 right-2 rounded-full bg-forest/85 px-2.5 py-1 text-[10px] font-bold text-cream hover:bg-forest"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Slot #04 -->
+                <div class="rounded-2xl bg-butter/25 border border-forest/15 p-4 space-y-3 flex flex-col justify-between">
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <span class="font-serif font-bold text-sm text-forest">Slot #04</span>
+                      <span class="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-sage border border-forest/10">Proof 4</span>
+                    </div>
+                    <input
+                      id="file-proof-4"
+                      type="file"
+                      accept="image/*"
+                      data-proof-file="4"
+                      class="block w-full text-[11px] text-forest file:mr-2 file:rounded-xl file:border-0 file:bg-forest file:px-3 file:py-1.5 file:text-[11px] file:font-bold file:text-cream hover:file:bg-forest/90 cursor-pointer"
+                    />
+                    <input
+                      id="setting-proof-4-url"
+                      type="url"
+                      placeholder="URL foto Slot #04..."
+                      class="w-full rounded-xl border border-forest/15 bg-white px-3 py-1.5 text-[11px] text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest"
+                    />
+                  </div>
+                  <div id="preview-proof-4-wrap" class="hidden relative rounded-xl overflow-hidden border border-forest/15 bg-white aspect-[4/5]">
+                    <img id="preview-proof-4-img" src="" alt="Preview Proof #04" class="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      data-clear-proof="4"
+                      class="absolute top-2 right-2 rounded-full bg-forest/85 px-2.5 py-1 text-[10px] font-bold text-cream hover:bg-forest"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+              <button
+                id="btn-save-settings"
+                type="submit"
+                class="inline-flex items-center justify-center gap-2 rounded-2xl bg-forest px-7 py-3.5 text-sm font-bold text-cream shadow-editorial hover:bg-forest/90 transition-all disabled:opacity-60"
+              >
+                <span id="save-settings-btn-text">Simpan Proof &amp; Socials</span>
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
     </main>
   </div>
 
@@ -717,6 +989,7 @@
         lockScreen.classList.add("hidden");
         adminApp.classList.remove("hidden");
         fetchEvents();
+        fetchSiteSettings();
       }
 
       function lockAdmin() {
@@ -1156,6 +1429,184 @@
 
       searchInput.addEventListener("input", renderAdminEvents);
       refreshBtn.addEventListener("click", fetchEvents);
+
+      // -------------------------------------------------------
+      // 6. TAB SWITCHER & SECURED TICKET PROOF + SOCIALS
+      // -------------------------------------------------------
+      const adminTabEvents = document.getElementById("admin-tab-events");
+      const adminTabProof = document.getElementById("admin-tab-proof");
+      const adminPanelEvents = document.getElementById("admin-panel-events");
+      const adminPanelProof = document.getElementById("admin-panel-proof");
+
+      function switchAdminMainTab(tab) {
+        const isEvents = tab === "events";
+        adminTabEvents.setAttribute("aria-selected", String(isEvents));
+        adminTabProof.setAttribute("aria-selected", String(!isEvents));
+
+        adminTabEvents.classList.toggle("bg-forest", isEvents);
+        adminTabEvents.classList.toggle("text-cream", isEvents);
+        adminTabEvents.classList.toggle("shadow-sm", isEvents);
+        adminTabEvents.classList.toggle("text-forest/75", !isEvents);
+
+        adminTabProof.classList.toggle("bg-forest", !isEvents);
+        adminTabProof.classList.toggle("text-cream", !isEvents);
+        adminTabProof.classList.toggle("shadow-sm", !isEvents);
+        adminTabProof.classList.toggle("text-forest/75", isEvents);
+
+        adminPanelEvents.classList.toggle("hidden", !isEvents);
+        adminPanelProof.classList.toggle("hidden", isEvents);
+      }
+
+      adminTabEvents.addEventListener("click", () => switchAdminMainTab("events"));
+      adminTabProof.addEventListener("click", () => switchAdminMainTab("proof"));
+
+      const siteSettingsForm = document.getElementById("site-settings-form");
+      const saveSettingsBtn = document.getElementById("btn-save-settings");
+      const saveSettingsBtnText = document.getElementById("save-settings-btn-text");
+      const settingXHandle = document.getElementById("setting-x-handle");
+      const settingXUrl = document.getElementById("setting-x-url");
+      const settingIgHandle = document.getElementById("setting-ig-handle");
+      const settingIgUrl = document.getElementById("setting-ig-url");
+
+      const proofSlots = [1, 2, 3, 4].map((num) => ({
+        num,
+        fileInput: document.getElementById(`file-proof-${num}`),
+        urlInput: document.getElementById(`setting-proof-${num}-url`),
+        previewWrap: document.getElementById(`preview-proof-${num}-wrap`),
+        previewImg: document.getElementById(`preview-proof-${num}-img`),
+      }));
+
+      function updateProofPreview(slotNum, url) {
+        const slot = proofSlots.find((s) => s.num === slotNum);
+        if (!slot) return;
+        const clean = sanitizeUrl(url);
+        slot.previewImg.src = clean;
+        slot.previewWrap.classList.toggle("hidden", !clean);
+      }
+
+      // Bantu isi otomatis link X jika admin mengubah username & link masih memakai x.com
+      settingXHandle.addEventListener("input", () => {
+        const cleanHandle = settingXHandle.value.trim().replace(/^@+/, "");
+        if (cleanHandle && (!settingXUrl.value.trim() || /^https:\/\/(x|twitter)\.com\/[^/]+$/i.test(settingXUrl.value.trim()))) {
+          settingXUrl.value = `https://x.com/${cleanHandle}`;
+        }
+      });
+
+      settingIgHandle.addEventListener("input", () => {
+        const cleanHandle = settingIgHandle.value.trim().replace(/^@+/, "");
+        if (cleanHandle && (!settingIgUrl.value.trim() || /^https:\/\/(www\.)?instagram\.com\/[^/]+$/i.test(settingIgUrl.value.trim()))) {
+          settingIgUrl.value = `https://www.instagram.com/${cleanHandle}`;
+        }
+      });
+
+      proofSlots.forEach((slot) => {
+        slot.urlInput.addEventListener("input", () => updateProofPreview(slot.num, slot.urlInput.value));
+
+        slot.fileInput.addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            showToast(`Mengupload foto Proof #0${slot.num}...`);
+            const publicUrl = await uploadImageToStorage(file, "proofs");
+            slot.urlInput.value = publicUrl;
+            updateProofPreview(slot.num, publicUrl);
+            showToast(`Foto Proof #0${slot.num} berhasil diupload! Klik Simpan untuk menerapkan.`);
+          } catch (err) {
+            console.error(err);
+            showToast(`Gagal upload Proof #0${slot.num}: ` + (err.message || "Periksa bucket event-assets"), "error");
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-clear-proof]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const num = Number(btn.getAttribute("data-clear-proof"));
+          const slot = proofSlots.find((s) => s.num === num);
+          if (!slot) return;
+          slot.urlInput.value = "";
+          slot.fileInput.value = "";
+          updateProofPreview(num, "");
+        });
+      });
+
+      async function fetchSiteSettings() {
+        try {
+          const { data, error } = await supabaseClient
+            .from("site_settings")
+            .select("*")
+            .eq("id", 1)
+            .maybeSingle();
+
+          if (error) throw error;
+
+          const settings = data || {
+            x_handle: "@bookouet",
+            x_url: "https://x.com/bookouet?s=11&t=toWpwUffLzABNsw5ibFEog",
+            ig_handle: "@tixceed.id",
+            ig_url: "https://www.instagram.com/tixceed.id?fqnt=MWJkZWJ6a3ltd3JvbQ%3D%3D&utm_source=qr",
+            proof_1_url: "",
+            proof_2_url: "",
+            proof_3_url: "",
+            proof_4_url: "",
+          };
+
+          settingXHandle.value = settings.x_handle || "@bookouet";
+          settingXUrl.value = settings.x_url || "";
+          settingIgHandle.value = settings.ig_handle || "@tixceed.id";
+          settingIgUrl.value = settings.ig_url || "";
+
+          proofSlots.forEach((slot) => {
+            const val = settings[`proof_${slot.num}_url`] || "";
+            slot.urlInput.value = val;
+            updateProofPreview(slot.num, val);
+          });
+        } catch (err) {
+          console.warn("site_settings belum tersedia atau gagal dimuat:", err.message);
+        }
+      }
+
+      siteSettingsForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        saveSettingsBtn.disabled = true;
+        saveSettingsBtnText.textContent = "Menyimpan...";
+
+        try {
+          const formatHandle = (val) => {
+            const trimmed = val.trim();
+            if (!trimmed) return "";
+            return trimmed.startsWith("@") ? trimmed : `@${trimmed}`;
+          };
+
+          const payload = {
+            id: 1,
+            updated_at: new Date().toISOString(),
+            x_handle: formatHandle(settingXHandle.value),
+            x_url: settingXUrl.value.trim(),
+            ig_handle: formatHandle(settingIgHandle.value),
+            ig_url: settingIgUrl.value.trim(),
+            proof_1_url: proofSlots[0].urlInput.value.trim() || null,
+            proof_2_url: proofSlots[1].urlInput.value.trim() || null,
+            proof_3_url: proofSlots[2].urlInput.value.trim() || null,
+            proof_4_url: proofSlots[3].urlInput.value.trim() || null,
+          };
+
+          const { error } = await supabaseClient
+            .from("site_settings")
+            .upsert([payload], { onConflict: "id" });
+
+          if (error) throw error;
+
+          settingXHandle.value = payload.x_handle;
+          settingIgHandle.value = payload.ig_handle;
+          showToast("Pengaturan Proof & Socials berhasil disimpan!");
+        } catch (err) {
+          console.error(err);
+          showToast("Gagal menyimpan pengaturan: " + (err.message || "Pastikan tabel site_settings sudah dibuat"), "error");
+        } finally {
+          saveSettingsBtn.disabled = false;
+          saveSettingsBtnText.textContent = "Simpan Proof & Socials";
+        }
+      });
     })();
   </script>
 </body>
