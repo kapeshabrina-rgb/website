@@ -43,6 +43,9 @@
     };
   </script>
 
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     body {
       background-color: #fffdf5;
@@ -566,108 +569,17 @@
             </span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-            <!-- Card 1: NCT WISH — KUALA LUMPUR -->
-            <article class="rounded-2xl bg-white border border-forest/15 overflow-hidden shadow-editorial flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
-              <!-- Poster Header Placeholder (Sage / Gold) -->
-              <div class="relative h-40 sm:h-44 bg-gradient-to-br from-sage/35 via-butter/60 to-gold/55 p-5 flex flex-col justify-between border-b border-forest/10">
-                <div class="flex items-center justify-between">
-                  <span class="inline-flex items-center gap-1.5 rounded-full bg-forest px-3 py-1 text-[11px] font-extrabold tracking-wider text-cream">
-                    <span class="w-1.5 h-1.5 rounded-full bg-butter animate-pulse"></span>
-                    OPEN
-                  </span>
-                  <span class="rounded-full bg-cream/90 px-2.5 py-1 text-[11px] font-bold text-forest border border-forest/15">
-                    OPEN BOOKING
-                  </span>
-                </div>
-                <div>
-                  <p class="text-[11px] font-bold uppercase tracking-widest text-forest/70">Concert / Tour</p>
-                  <h3 class="font-serif font-extrabold text-2xl text-forest leading-tight">
-                    NCT WISH — KUALA LUMPUR
-                  </h3>
-                </div>
-              </div>
-
-              <!-- Event Details -->
-              <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
-                <dl class="grid grid-cols-3 gap-3 text-xs sm:text-sm bg-cream rounded-xl p-3.5 border border-forest/10">
-                  <div>
-                    <dt class="text-[11px] font-semibold text-sage uppercase" data-i18n="lblDate">Tanggal</dt>
-                    <dd class="font-bold text-forest mt-0.5">MENYUSUL</dd>
-                  </div>
-                  <div>
-                    <dt class="text-[11px] font-semibold text-sage uppercase" data-i18n="lblPrice">Harga</dt>
-                    <dd class="font-bold text-forest mt-0.5">MENYUSUL</dd>
-                  </div>
-                  <div>
-                    <dt class="text-[11px] font-semibold text-sage uppercase" data-i18n="lblSeatplan">Seatplan</dt>
-                    <dd class="font-bold text-forest mt-0.5">MENYUSUL</dd>
-                  </div>
-                </dl>
-
-                <button
-                  type="button"
-                  data-event-modal="NCT WISH — KUALA LUMPUR"
-                  class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-bold text-cream hover:bg-forest/90 transition-colors"
-                >
-                  <span data-i18n="btnSeeDetailBook">Lihat Detail &amp; Book</span>
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
-              </div>
-            </article>
-
-            <!-- Card 2: AKMU — JAKARTA -->
-            <article class="rounded-2xl bg-white border border-forest/15 overflow-hidden shadow-editorial flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
-              <!-- Poster Header Placeholder (Gold / Sage) -->
-              <div class="relative h-40 sm:h-44 bg-gradient-to-br from-gold/60 via-butter/70 to-sage/35 p-5 flex flex-col justify-between border-b border-forest/10">
-                <div class="flex items-center justify-between">
-                  <span class="inline-flex items-center gap-1.5 rounded-full bg-forest px-3 py-1 text-[11px] font-extrabold tracking-wider text-cream">
-                    <span class="w-1.5 h-1.5 rounded-full bg-butter animate-pulse"></span>
-                    OPEN
-                  </span>
-                  <span class="rounded-full bg-cream/90 px-2.5 py-1 text-[11px] font-bold text-forest border border-forest/15">
-                    OPEN BOOKING
-                  </span>
-                </div>
-                <div>
-                  <p class="text-[11px] font-bold uppercase tracking-widest text-forest/70">Concert / Tour</p>
-                  <h3 class="font-serif font-extrabold text-2xl text-forest leading-tight">
-                    AKMU — JAKARTA
-                  </h3>
-                </div>
-              </div>
-
-              <!-- Event Details -->
-              <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
-                <dl class="grid grid-cols-3 gap-3 text-xs sm:text-sm bg-cream rounded-xl p-3.5 border border-forest/10">
-                  <div>
-                    <dt class="text-[11px] font-semibold text-sage uppercase" data-i18n="lblDate">Tanggal</dt>
-                    <dd class="font-bold text-forest mt-0.5">MENYUSUL</dd>
-                  </div>
-                  <div>
-                    <dt class="text-[11px] font-semibold text-sage uppercase" data-i18n="lblPrice">Harga</dt>
-                    <dd class="font-bold text-forest mt-0.5">MENYUSUL</dd>
-                  </div>
-                  <div>
-                    <dt class="text-[11px] font-semibold text-sage uppercase" data-i18n="lblSeatplan">Seatplan</dt>
-                    <dd class="font-bold text-forest mt-0.5">MENYUSUL</dd>
-                  </div>
-                </dl>
-
-                <button
-                  type="button"
-                  data-event-modal="AKMU — JAKARTA"
-                  class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-bold text-cream hover:bg-forest/90 transition-colors"
-                >
-                  <span data-i18n="btnSeeDetailBook">Lihat Detail &amp; Book</span>
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
-              </div>
-            </article>
+          <div id="events-available-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            <div class="rounded-2xl bg-white border border-forest/10 p-6 animate-pulse space-y-4">
+              <div class="h-36 rounded-xl bg-butter/50"></div>
+              <div class="h-4 w-2/3 rounded bg-sage/20"></div>
+              <div class="h-10 rounded-xl bg-forest/10"></div>
+            </div>
+            <div class="rounded-2xl bg-white border border-forest/10 p-6 animate-pulse space-y-4 hidden md:block">
+              <div class="h-36 rounded-xl bg-butter/50"></div>
+              <div class="h-4 w-2/3 rounded bg-sage/20"></div>
+              <div class="h-10 rounded-xl bg-forest/10"></div>
+            </div>
           </div>
         </div>
 
@@ -683,154 +595,12 @@
             </span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <!-- Early Card 1: EVAN FAN LIVE EVERLASTING -->
-            <article class="rounded-2xl bg-white border border-forest/15 overflow-hidden shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
-              <div class="h-36 bg-gradient-to-br from-sage/40 to-gold/40 p-4 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between">
-                  <span class="rounded-full bg-cream/90 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider text-forest border border-forest/15">
-                    EARLY BOOKSLOT
-                  </span>
-                  <span class="text-[11px] font-bold text-forest/70">Poster Placeholder</span>
-                </div>
-                <svg class="w-16 h-16 text-forest/10 absolute -bottom-2 -right-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M17 3H7c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 15l-4-4h3V9h2v5h3l-4 4z"/>
-                </svg>
-                <p class="font-serif font-bold text-lg text-forest leading-snug pr-6">
-                  EVAN FAN LIVE EVERLASTING
-                </p>
-              </div>
-              <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
-                <div class="flex items-center justify-between text-xs bg-cream rounded-xl px-3.5 py-2.5 border border-forest/10">
-                  <span class="font-semibold text-sage" data-i18n="lblStatus">Status</span>
-                  <span class="font-extrabold text-forest tracking-wide">MENYUSUL</span>
-                </div>
-                <a
-                  href="https://wa.me/6289672005853?text=Halo%20Tixceed,%20mau%20early%20bookslot%20EVAN%20FAN%20LIVE%20EVERLASTING"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs sm:text-sm font-bold text-cream hover:bg-forest/90 transition-colors"
-                >
-                  <span data-i18n="btnEarlyWa">Amankan Slot via WA</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Early Card 2: L'ARC-EN-CIEL TAIPEI -->
-            <article class="rounded-2xl bg-white border border-forest/15 overflow-hidden shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
-              <div class="h-36 bg-gradient-to-br from-gold/55 to-sage/30 p-4 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between">
-                  <span class="rounded-full bg-cream/90 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider text-forest border border-forest/15">
-                    EARLY BOOKSLOT
-                  </span>
-                  <span class="text-[11px] font-bold text-forest/70">Poster Placeholder</span>
-                </div>
-                <p class="font-serif font-bold text-lg text-forest leading-snug pr-4">
-                  L'ARC-EN-CIEL TAIPEI
-                </p>
-              </div>
-              <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
-                <div class="flex items-center justify-between text-xs bg-cream rounded-xl px-3.5 py-2.5 border border-forest/10">
-                  <span class="font-semibold text-sage" data-i18n="lblStatus">Status</span>
-                  <span class="font-extrabold text-forest tracking-wide">MENYUSUL</span>
-                </div>
-                <a
-                  href="https://wa.me/6289672005853?text=Halo%20Tixceed,%20mau%20early%20bookslot%20L%27ARC-EN-CIEL%20TAIPEI"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs sm:text-sm font-bold text-cream hover:bg-forest/90 transition-colors"
-                >
-                  <span data-i18n="btnEarlyWa">Amankan Slot via WA</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Early Card 3: L'ARC-EN-CIEL JAKARTA -->
-            <article class="rounded-2xl bg-white border border-forest/15 overflow-hidden shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
-              <div class="h-36 bg-gradient-to-br from-sage/45 to-butter/80 p-4 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between">
-                  <span class="rounded-full bg-cream/90 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider text-forest border border-forest/15">
-                    EARLY BOOKSLOT
-                  </span>
-                  <span class="text-[11px] font-bold text-forest/70">Poster Placeholder</span>
-                </div>
-                <p class="font-serif font-bold text-lg text-forest leading-snug pr-4">
-                  L'ARC-EN-CIEL JAKARTA
-                </p>
-              </div>
-              <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
-                <div class="flex items-center justify-between text-xs bg-cream rounded-xl px-3.5 py-2.5 border border-forest/10">
-                  <span class="font-semibold text-sage" data-i18n="lblStatus">Status</span>
-                  <span class="font-extrabold text-forest tracking-wide">MENYUSUL</span>
-                </div>
-                <a
-                  href="https://wa.me/6289672005853?text=Halo%20Tixceed,%20mau%20early%20bookslot%20L%27ARC-EN-CIEL%20JAKARTA"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs sm:text-sm font-bold text-cream hover:bg-forest/90 transition-colors"
-                >
-                  <span data-i18n="btnEarlyWa">Amankan Slot via WA</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Early Card 4: NCT WISH JAKARTA -->
-            <article class="rounded-2xl bg-white border border-forest/15 overflow-hidden shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
-              <div class="h-36 bg-gradient-to-br from-gold/65 to-butter/70 p-4 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between">
-                  <span class="rounded-full bg-cream/90 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider text-forest border border-forest/15">
-                    EARLY BOOKSLOT
-                  </span>
-                  <span class="text-[11px] font-bold text-forest/70">Poster Placeholder</span>
-                </div>
-                <p class="font-serif font-bold text-lg text-forest leading-snug pr-4">
-                  NCT WISH JAKARTA
-                </p>
-              </div>
-              <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
-                <div class="flex items-center justify-between text-xs bg-cream rounded-xl px-3.5 py-2.5 border border-forest/10">
-                  <span class="font-semibold text-sage" data-i18n="lblStatus">Status</span>
-                  <span class="font-extrabold text-forest tracking-wide">MENYUSUL</span>
-                </div>
-                <a
-                  href="https://wa.me/6289672005853?text=Halo%20Tixceed,%20mau%20early%20bookslot%20NCT%20WISH%20JAKARTA"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs sm:text-sm font-bold text-cream hover:bg-forest/90 transition-colors"
-                >
-                  <span data-i18n="btnEarlyWa">Amankan Slot via WA</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Early Card 5: IU JAKARTA -->
-            <article class="rounded-2xl bg-white border border-forest/15 overflow-hidden shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
-              <div class="h-36 bg-gradient-to-br from-sage/35 via-gold/35 to-butter/75 p-4 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between">
-                  <span class="rounded-full bg-cream/90 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider text-forest border border-forest/15">
-                    EARLY BOOKSLOT
-                  </span>
-                  <span class="text-[11px] font-bold text-forest/70">Poster Placeholder</span>
-                </div>
-                <p class="font-serif font-bold text-lg text-forest leading-snug pr-4">
-                  IU JAKARTA
-                </p>
-              </div>
-              <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
-                <div class="flex items-center justify-between text-xs bg-cream rounded-xl px-3.5 py-2.5 border border-forest/10">
-                  <span class="font-semibold text-sage" data-i18n="lblStatus">Status</span>
-                  <span class="font-extrabold text-forest tracking-wide">MENYUSUL</span>
-                </div>
-                <a
-                  href="https://wa.me/6289672005853?text=Halo%20Tixceed,%20mau%20early%20bookslot%20IU%20JAKARTA"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-xs sm:text-sm font-bold text-cream hover:bg-forest/90 transition-colors"
-                >
-                  <span data-i18n="btnEarlyWa">Amankan Slot via WA</span>
-                </a>
-              </div>
-            </article>
+          <div id="events-early-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="rounded-2xl bg-white border border-forest/10 p-5 animate-pulse space-y-4">
+              <div class="h-32 rounded-xl bg-sage/20"></div>
+              <div class="h-4 w-3/4 rounded bg-butter/60"></div>
+              <div class="h-9 rounded-xl bg-forest/10"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1083,86 +853,242 @@
   </footer>
 
   <!-- =========================================================
-       EVENT DETAIL & BOOKING MODAL (Untuk tombol "Lihat Detail & Book")
+       EVENT DETAIL & BOOKING MODAL (Saat Card Event Diklik)
   ========================================================== -->
   <div
     id="event-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-forest/50 backdrop-blur-sm p-4"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-forest/55 backdrop-blur-sm p-3 sm:p-5"
     role="dialog"
     aria-modal="true"
     aria-labelledby="modal-event-title"
   >
-    <div class="w-full max-w-md rounded-2xl bg-cream border-2 border-forest/20 p-6 shadow-2xl relative animate-panel">
+    <div class="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl bg-cream border-2 border-forest/20 p-5 sm:p-7 shadow-2xl relative animate-panel">
       <button
         id="modal-close-btn"
         type="button"
         aria-label="Tutup modal"
-        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-butter/70 text-forest flex items-center justify-center hover:bg-butter transition-colors"
+        class="sticky top-0 float-right z-10 w-9 h-9 rounded-full bg-butter text-forest border border-forest/15 flex items-center justify-center hover:bg-gold transition-colors shadow-sm"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
 
-      <span class="inline-flex items-center rounded-full bg-forest px-3 py-1 text-[11px] font-extrabold tracking-wider text-butter mb-3">
-        OPEN BOOKING
-      </span>
-      <h3 id="modal-event-title" class="font-serif font-extrabold text-2xl text-forest mb-4">
-        Event Name
-      </h3>
-
-      <dl class="space-y-2.5 text-sm bg-butter/40 rounded-xl p-4 border border-forest/10 mb-5">
-        <div class="flex justify-between">
-          <dt class="text-forest/75 font-medium">Status</dt>
-          <dd class="font-bold text-forest">OPEN</dd>
-        </div>
-        <div class="flex justify-between">
-          <dt class="text-forest/75 font-medium" data-i18n="lblDate">Tanggal</dt>
-          <dd class="font-bold text-forest">MENYUSUL</dd>
-        </div>
-        <div class="flex justify-between">
-          <dt class="text-forest/75 font-medium" data-i18n="lblPrice">Harga</dt>
-          <dd class="font-bold text-forest">MENYUSUL</dd>
-        </div>
-        <div class="flex justify-between">
-          <dt class="text-forest/75 font-medium" data-i18n="lblSeatplan">Seatplan</dt>
-          <dd class="font-bold text-forest">MENYUSUL</dd>
-        </div>
-      </dl>
-
-      <p class="text-xs text-forest/75 leading-relaxed mb-5" data-i18n="modalNote">
-        Booking slot tanpa DP. Silakan hubungi admin via WhatsApp untuk pengisian form dan konfirmasi slot.
-      </p>
-
-      <div class="flex flex-col sm:flex-row gap-2.5">
-        <a
-          id="modal-wa-link"
-          href="https://wa.me/6289672005853"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-bold text-cream hover:bg-forest/90 transition-colors"
-        >
-          <span data-i18n="modalBookWa">Book Slot via WA</span>
-        </a>
-        <a
-          href="tnc.html"
-          class="inline-flex items-center justify-center rounded-xl border border-forest/25 px-4 py-3 text-sm font-bold text-forest hover:bg-butter/50 transition-colors"
-        >
-          <span data-i18n="ctaReadTnc">Baca TnC</span>
-        </a>
-      </div>
+      <!-- Modal Dynamic Body -->
+      <div id="modal-dynamic-body" class="space-y-5"></div>
     </div>
   </div>
 
   <!-- =========================================================
-       VANILLA JAVASCRIPT (Menu, Tab Switcher, Modal, ID|EN Toggle)
+       VANILLA JAVASCRIPT (Supabase Realtime, Tab Switcher, Modal, ID|EN)
   ========================================================== -->
   <script>
     (function () {
+      // -------------------------------------------------------
+      // 0. Konfigurasi Supabase
+      // -------------------------------------------------------
+      const SUPABASE_URL = "https://tvktvwuovuachdivbhet.supabase.co";
+      const SUPABASE_ANON_KEY = "sb_publishable_uoGblj9rbSycQFQQTpe-AQ_Wp-VCb38";
+      const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      let currentLang = "id";
+      let eventsData = [];
+      let activeModalEvent = null;
+
+      // -------------------------------------------------------
+      // 0B. Auto-Convert Kurs Mata Uang Lokal
+      // -------------------------------------------------------
+      const FX_API_URL = "https://open.er-api.com/v6/latest/IDR";
+      const FX_CACHE_KEY = "tixceed_fx_rates_v1";
+      const FX_CACHE_TTL_MS = 60 * 60 * 1000; // 1 jam
+      const FALLBACK_FX_RATES = {
+        THB: 0.00213,
+        HKD: 0.000485,
+        TWD: 0.00202,
+        MYR: 0.000277,
+        SGD: 0.0000838,
+        KRW: 0.089,
+        JPY: 0.0095,
+        USD: 0.0000625,
+        PHP: 0.00365,
+        VND: 1.59,
+        MOP: 0.0005,
+        AUD: 0.000098,
+        GBP: 0.000049,
+        EUR: 0.000058,
+      };
+
+      let fxRates = null;
+      let fxSource = "fallback";
+      let fxFetchPromise = null;
+
+      function loadCachedFxRates() {
+        try {
+          const raw = sessionStorage.getItem(FX_CACHE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.rates && Date.now() - parsed.ts < FX_CACHE_TTL_MS) {
+            return parsed.rates;
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      async function ensureFxRates() {
+        if (fxRates) return fxRates;
+        const cached = loadCachedFxRates();
+        if (cached) {
+          fxRates = cached;
+          fxSource = "live";
+          return fxRates;
+        }
+        if (fxFetchPromise) return fxFetchPromise;
+
+        fxFetchPromise = fetch(FX_API_URL)
+          .then((res) => {
+            if (!res.ok) throw new Error("FX API error");
+            return res.json();
+          })
+          .then((data) => {
+            if (data && data.result === "success" && data.rates) {
+              fxRates = data.rates;
+              fxSource = "live";
+              try {
+                sessionStorage.setItem(
+                  FX_CACHE_KEY,
+                  JSON.stringify({ ts: Date.now(), rates: fxRates })
+                );
+              } catch (_) {}
+              if (activeModalEvent) {
+                renderModalContent(activeModalEvent);
+              }
+            }
+            return fxRates;
+          })
+          .catch(() => {
+            fxSource = "fallback";
+            return null;
+          })
+          .finally(() => {
+            fxFetchPromise = null;
+          });
+
+        return fxFetchPromise;
+      }
+
+      function detectEventCurrency(ev) {
+        const locationText = [ev.title, ev.city_venue].filter(Boolean).join(" ");
+        const fullText = [
+          ev.title,
+          ev.city_venue,
+          ev.fee_list,
+          ev.payment_method,
+          ev.extra_fees,
+          ev.special_reqs,
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        // Jika event berlokasi di Indonesia, tampilkan IDR saja tanpa konversi
+        if (
+          /\b(indonesia|jakarta|jkt|ice\s*bsd|bsd|gbk|senayan|bandung|surabaya|bali|medan|yogyakarta|jogja|semarang|tangerang|bekasi|depok|solo|makassar)\b/i.test(
+            locationText
+          )
+        ) {
+          return null;
+        }
+
+        const currencyMatchers = [
+          { code: "THB", regex: /\b(bangkok|thailand|nonthaburi|impact\s*arena|rajamangala|thb|baht)\b/i },
+          { code: "HKD", regex: /\b(hong\s*kong|hongkong|asiaworld|kai\s*tak|hkd)\b/i },
+          { code: "TWD", regex: /\b(taipei|taiwan|kaohsiung|taichung|taoyuan|twd|ntd)\b/i },
+          { code: "MYR", regex: /\b(kuala\s*lumpur|kl|malaysia|penang|johor|axiata|bukit\s*jalil|myr|rm)\b/i },
+          { code: "SGD", regex: /\b(singapore|singapura|kallang|sg|sgd)\b/i },
+          { code: "KRW", regex: /\b(seoul|korea|south\s*korea|busan|incheon|goyang|kspo|gocheok|krw|won)\b/i },
+          { code: "JPY", regex: /\b(tokyo|japan|jepang|osaka|nagoya|yokohama|saitama|fukuoka|kyoto|kyocera|jpy|yen)\b/i },
+          { code: "PHP", regex: /\b(manila|philippines|filipina|bulacan|moa\s*arena|php)\b/i },
+          { code: "VND", regex: /\b(ho\s*chi\s*minh|hanoi|vietnam|vnd)\b/i },
+          { code: "MOP", regex: /\b(macau|macao|cotai|mop)\b/i },
+          { code: "AUD", regex: /\b(sydney|melbourne|brisbane|perth|australia|aud)\b/i },
+          { code: "GBP", regex: /\b(london|manchester|england|united\s*kingdom|uk|gbp)\b/i },
+          { code: "EUR", regex: /\b(paris|berlin|amsterdam|milan|madrid|europe|eur)\b/i },
+          { code: "USD", regex: /\b(usd|usa|united\s*states|los\s*angeles|new\s*york|las\s*vegas|chicago|anaheim|oakland)\b/i },
+        ];
+
+        for (const item of currencyMatchers) {
+          if (item.regex.test(fullText)) {
+            return item.code;
+          }
+        }
+        return null;
+      }
+
+      function formatConvertedBadge(idrAmount, currencyCode) {
+        const rate = (fxRates && fxRates[currencyCode]) || FALLBACK_FX_RATES[currencyCode];
+        if (!rate || !idrAmount || Number.isNaN(idrAmount)) return "";
+
+        const converted = idrAmount * rate;
+        const formatted =
+          converted >= 10
+            ? Math.round(converted).toLocaleString("en-US")
+            : converted.toFixed(1);
+
+        const label =
+          currencyCode === "USD" ? `~$${formatted} USD` : `~${formatted} ${currencyCode}`;
+
+        return `<span class="inline-block text-[11px] font-bold text-sage ml-1">(${escapeHtml(label)})</span>`;
+      }
+
+      function formatFeeListHtml(feeText, currencyCode) {
+        if (!feeText) return "MENYUSUL";
+        const safeText = escapeHtml(feeText);
+        if (!currencyCode) return safeText;
+
+        // Cocokkan format seperti "IDR 300K", "IDR 1.500K", "Rp 350K"
+        let formatted = safeText.replace(
+          /\b(IDR|Rp\.?)\s*(\d+(?:[.,]\d+)?)\s*K\b/gi,
+          (match, _prefix, numStr) => {
+            const normalized = /^\d+\.\d{3}$/.test(numStr)
+              ? numStr.replace(/\./g, "")
+              : numStr.replace(/,/g, ".");
+            const idrAmount = parseFloat(normalized) * 1000;
+            return `${match}${formatConvertedBadge(idrAmount, currencyCode)}`;
+          }
+        );
+
+        // Cocokkan format penuh seperti "IDR 300.000" atau "Rp 350.000" (tanpa akhiran K)
+        formatted = formatted.replace(
+          /\b(IDR|Rp\.?)\s*(\d{1,3}(?:[.,]\d{3})+)\b(?!\s*K)/gi,
+          (match, _prefix, numStr) => {
+            const idrAmount = parseFloat(numStr.replace(/[.,]/g, ""));
+            return `${match}${formatConvertedBadge(idrAmount, currencyCode)}`;
+          }
+        );
+
+        return formatted;
+      }
+
       // Set current year in footer
       const yearEl = document.getElementById("footer-year");
       if (yearEl) {
         yearEl.textContent = new Date().getFullYear();
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function sanitizeUrl(url) {
+        if (!url) return "";
+        const trimmed = String(url).trim();
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return "";
       }
 
       // -------------------------------------------------------
@@ -1222,33 +1148,463 @@
       tabEarly.addEventListener("click", () => activateTab("early"));
 
       // -------------------------------------------------------
-      // 3. Event Detail & Booking Modal
+      // 3. Render Events Real-Time dari Supabase
+      // -------------------------------------------------------
+      const availableGrid = document.getElementById("events-available-grid");
+      const earlyGrid = document.getElementById("events-early-grid");
+
+      function getStatusBadgeHtml(status) {
+        const s = status || "OPEN";
+        if (s === "OPEN") {
+          return `
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-forest px-3 py-1 text-[11px] font-extrabold tracking-wider text-cream shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-butter animate-pulse"></span>
+              OPEN
+            </span>
+          `;
+        }
+        if (s === "WAITING_LIST") {
+          return `
+            <span class="inline-flex items-center rounded-full bg-gold px-3 py-1 text-[11px] font-extrabold tracking-wider text-forest shadow-sm">
+              WAITING LIST
+            </span>
+          `;
+        }
+        if (s === "PENUH") {
+          return `
+            <span class="inline-flex items-center rounded-full bg-red-100 border border-red-200 px-3 py-1 text-[11px] font-extrabold tracking-wider text-red-800 shadow-sm">
+              PENUH
+            </span>
+          `;
+        }
+        return `
+          <span class="inline-flex items-center rounded-full bg-sage/25 px-3 py-1 text-[11px] font-extrabold tracking-wider text-forest/80 shadow-sm">
+            SELESAI
+          </span>
+        `;
+      }
+
+      function renderEventCard(ev, index) {
+        const dict = translations[currentLang] || translations.id;
+        const isAvailable = ev.category === "BOOKSLOT_AVAILABLE";
+        const poster = sanitizeUrl(ev.poster_url);
+        const bgGrad =
+          index % 2 === 0
+            ? "from-sage/40 via-butter/60 to-gold/55"
+            : "from-gold/60 via-butter/70 to-sage/35";
+
+        const concertDate = escapeHtml(ev.concert_date || "MENYUSUL");
+        const warDate = escapeHtml(ev.war_date || "MENYUSUL");
+        const seatplanLabel = ev.seatplan_url ? dict.seatplanAvailable : "MENYUSUL";
+        const ctaLabel = isAvailable ? dict.btnSeeDetailBook : dict.btnEarlyDetail;
+
+        return `
+          <article
+            data-event-id="${escapeHtml(ev.id)}"
+            role="button"
+            tabindex="0"
+            class="event-card cursor-pointer rounded-2xl bg-white border border-forest/15 overflow-hidden shadow-editorial flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300 focus:outline-none focus:ring-2 focus:ring-forest"
+          >
+            <!-- Poster / Editorial Header -->
+            <div class="relative ${isAvailable ? "h-44 sm:h-48" : "h-36 sm:h-40"} bg-gradient-to-br ${bgGrad} p-4 sm:p-5 flex flex-col justify-between border-b border-forest/10 overflow-hidden">
+              ${
+                poster
+                  ? `<img src="${escapeHtml(poster)}" alt="${escapeHtml(ev.title)}" class="absolute inset-0 w-full h-full object-cover" />
+                     <div class="absolute inset-0 bg-gradient-to-t from-forest/85 via-forest/35 to-forest/20"></div>`
+                  : ""
+              }
+
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                ${getStatusBadgeHtml(ev.status)}
+                <span class="rounded-full bg-cream/95 px-2.5 py-1 text-[10px] font-extrabold tracking-wider text-forest border border-forest/15">
+                  ${isAvailable ? "OPEN BOOKING" : "EARLY BOOKSLOT"}
+                </span>
+              </div>
+
+              <div class="relative z-10">
+                ${
+                  ev.city_venue || ev.artist
+                    ? `<p class="text-[11px] font-bold uppercase tracking-wider ${
+                        poster ? "text-butter" : "text-forest/75"
+                      } truncate">${escapeHtml([ev.artist, ev.city_venue].filter(Boolean).join(" • "))}</p>`
+                    : `<p class="text-[11px] font-bold uppercase tracking-widest ${
+                        poster ? "text-butter/90" : "text-forest/70"
+                      }">Concert / Tour</p>`
+                }
+                <h3 class="font-serif font-extrabold ${isAvailable ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"} ${
+          poster ? "text-cream drop-shadow-sm" : "text-forest"
+        } leading-tight mt-0.5">
+                  ${escapeHtml(ev.title)}
+                </h3>
+              </div>
+            </div>
+
+            <!-- Event Body -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+              <dl class="grid grid-cols-3 gap-2.5 text-xs bg-cream rounded-xl p-3 border border-forest/10">
+                <div>
+                  <dt class="text-[10px] font-semibold text-sage uppercase">${dict.lblConcertDate}</dt>
+                  <dd class="font-bold text-forest mt-0.5 truncate">${concertDate}</dd>
+                </div>
+                <div>
+                  <dt class="text-[10px] font-semibold text-sage uppercase">${dict.lblWarDate}</dt>
+                  <dd class="font-bold text-forest mt-0.5 truncate">${warDate}</dd>
+                </div>
+                <div>
+                  <dt class="text-[10px] font-semibold text-sage uppercase">${dict.lblSeatplan}</dt>
+                  <dd class="font-bold text-forest mt-0.5 truncate">${escapeHtml(seatplanLabel)}</dd>
+                </div>
+              </dl>
+
+              ${
+                ev.slot_info
+                  ? `<p class="text-xs font-semibold text-forest/80 bg-butter/40 rounded-xl px-3 py-2 border border-forest/10">${escapeHtml(
+                      ev.slot_info
+                    )}</p>`
+                  : ""
+              }
+
+              <div class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-cream hover:bg-forest/90 transition-colors">
+                <span>${ctaLabel}</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderEvents() {
+        const dict = translations[currentLang] || translations.id;
+        const availableEvents = eventsData.filter((ev) => ev.category === "BOOKSLOT_AVAILABLE");
+        const earlyEvents = eventsData.filter((ev) => ev.category === "EARLY_BOOKSLOT");
+
+        if (availableEvents.length === 0) {
+          availableGrid.innerHTML = `
+            <div class="md:col-span-2 rounded-2xl border-2 border-dashed border-sage/45 bg-white p-8 text-center text-sm text-forest/75">
+              ${dict.emptyAvailable}
+            </div>
+          `;
+        } else {
+          availableGrid.innerHTML = availableEvents.map((ev, idx) => renderEventCard(ev, idx)).join("");
+        }
+
+        if (earlyEvents.length === 0) {
+          earlyGrid.innerHTML = `
+            <div class="sm:col-span-2 lg:col-span-3 rounded-2xl border-2 border-dashed border-sage/45 bg-white p-8 text-center text-sm text-forest/75">
+              ${dict.emptyEarly}
+            </div>
+          `;
+        } else {
+          earlyGrid.innerHTML = earlyEvents.map((ev, idx) => renderEventCard(ev, idx)).join("");
+        }
+
+        if (activeModalEvent) {
+          const updated = eventsData.find((e) => String(e.id) === String(activeModalEvent.id));
+          if (updated) {
+            activeModalEvent = updated;
+            renderModalContent(updated);
+          }
+        }
+      }
+
+      async function loadEventsFromSupabase() {
+        try {
+          const { data, error } = await supabaseClient
+            .from("events")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+          if (error) throw error;
+
+          eventsData = data || [];
+          renderEvents();
+        } catch (err) {
+          console.error("Supabase load error:", err);
+          const dict = translations[currentLang] || translations.id;
+          const errHtml = `
+            <div class="col-span-full rounded-2xl border border-forest/15 bg-white p-6 text-center text-sm text-forest/80">
+              ${dict.loadError}
+            </div>
+          `;
+          availableGrid.innerHTML = errHtml;
+          earlyGrid.innerHTML = errHtml;
+        }
+      }
+
+      // Subscribe Supabase Realtime agar update dari admin.html langsung tampil
+      supabaseClient
+        .channel("public:events")
+        .on("postgres_changes", { event: "*", schema: "public", table: "events" }, () => {
+          loadEventsFromSupabase();
+        })
+        .subscribe();
+
+      // -------------------------------------------------------
+      // 4. Event Detail & Booking Modal
       // -------------------------------------------------------
       const modal = document.getElementById("event-modal");
-      const modalTitle = document.getElementById("modal-event-title");
-      const modalWaLink = document.getElementById("modal-wa-link");
+      const modalBody = document.getElementById("modal-dynamic-body");
       const modalCloseBtn = document.getElementById("modal-close-btn");
-      const eventModalTriggers = document.querySelectorAll("[data-event-modal]");
 
-      function openEventModal(eventName) {
-        modalTitle.textContent = eventName;
-        const message = encodeURIComponent(`Halo Tixceed, mau tanya detail & book slot ${eventName}`);
-        modalWaLink.href = `https://wa.me/6289672005853?text=${message}`;
+      function renderModalContent(ev) {
+        const dict = translations[currentLang] || translations.id;
+        const isAvailable = ev.category === "BOOKSLOT_AVAILABLE";
+        const poster = sanitizeUrl(ev.poster_url);
+        const seatplan = sanitizeUrl(ev.seatplan_url);
+        const bookingLink = sanitizeUrl(ev.booking_link);
+
+        const defaultWaText = encodeURIComponent(
+          isAvailable
+            ? `Halo Tixceed, mau tanya detail & book slot ${ev.title}${ev.dm_keyword ? ` (${ev.dm_keyword})` : ""}`
+            : `Halo Tixceed, mau early bookslot ${ev.title}${ev.dm_keyword ? ` (${ev.dm_keyword})` : ""}`
+        );
+        const waFallbackUrl = `https://wa.me/6289672005853?text=${defaultWaText}`;
+        const primaryBookUrl = bookingLink || waFallbackUrl;
+        const showSecondaryWa = Boolean(bookingLink && !bookingLink.includes("wa.me"));
+
+        const detectedCurrency = detectEventCurrency(ev);
+        if (detectedCurrency && !fxRates) {
+          ensureFxRates();
+        }
+        const feeListHtml = formatFeeListHtml(ev.fee_list, detectedCurrency);
+
+        modalBody.innerHTML = `
+          <!-- Header Badges & Title -->
+          <div class="pr-10 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              ${getStatusBadgeHtml(ev.status)}
+              <span class="inline-flex items-center rounded-full bg-butter px-3 py-1 text-[11px] font-extrabold tracking-wider text-forest border border-forest/15">
+                ${isAvailable ? "OPEN BOOKING" : "EARLY BOOKSLOT"}
+              </span>
+            </div>
+            <h3 id="modal-event-title" class="font-serif font-extrabold text-2xl sm:text-3xl text-forest leading-tight">
+              ${escapeHtml(ev.title)}
+            </h3>
+            ${
+              ev.artist || ev.city_venue
+                ? `<p class="text-xs sm:text-sm font-semibold text-sage">${escapeHtml(
+                    [ev.artist, ev.city_venue].filter(Boolean).join(" • ")
+                  )}</p>`
+                : ""
+            }
+          </div>
+
+          ${
+            poster
+              ? `<div class="rounded-2xl overflow-hidden border border-forest/15 bg-white">
+                   <img src="${escapeHtml(poster)}" alt="Poster ${escapeHtml(ev.title)}" class="w-full max-h-60 object-cover" />
+                 </div>`
+              : ""
+          }
+
+          <!-- Info Grid -->
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm bg-white rounded-2xl p-4 border border-forest/15">
+            <div>
+              <dt class="text-[11px] font-bold uppercase text-sage">${dict.lblConcertDate}</dt>
+              <dd class="font-bold text-forest mt-0.5">${escapeHtml(ev.concert_date || "MENYUSUL")}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold uppercase text-sage">${dict.lblPresaleDate}</dt>
+              <dd class="font-bold text-forest mt-0.5">${escapeHtml(ev.presale_date || "MENYUSUL")}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold uppercase text-sage">${dict.lblWarDate}</dt>
+              <dd class="font-bold text-forest mt-0.5">${escapeHtml(ev.war_date || "MENYUSUL")}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold uppercase text-sage">${dict.lblPlatform}</dt>
+              <dd class="font-bold text-forest mt-0.5">${escapeHtml(ev.platform || "MENYUSUL")}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold uppercase text-sage">${dict.lblSlotInfo}</dt>
+              <dd class="font-bold text-forest mt-0.5">${escapeHtml(ev.slot_info || "MENYUSUL")}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold uppercase text-sage">${dict.lblMaxTicket}</dt>
+              <dd class="font-bold text-forest mt-0.5">${escapeHtml(ev.max_ticket || "MENYUSUL")}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold uppercase text-sage">${dict.lblPaymentMethod}</dt>
+              <dd class="font-bold text-forest mt-0.5">${escapeHtml(ev.payment_method || "MENYUSUL")}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold uppercase text-sage">${dict.lblExtraFees}</dt>
+              <dd class="font-bold text-forest mt-0.5">${escapeHtml(ev.extra_fees || "-")}</dd>
+            </div>
+          </dl>
+
+          ${
+            ev.special_reqs
+              ? `<div class="rounded-2xl bg-butter/45 border border-forest/15 p-4 space-y-1">
+                   <h4 class="text-xs font-extrabold uppercase tracking-wider text-forest">${dict.lblSpecialReqs}</h4>
+                   <p class="text-xs sm:text-sm text-forest/85 whitespace-pre-line leading-relaxed">${escapeHtml(ev.special_reqs)}</p>
+                 </div>`
+              : ""
+          }
+
+          <!-- 2-Column Side-by-Side: Service Fee Breakdown (Kiri) & Seatplan (Kanan) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+            <!-- Kiri: Service Fee Breakdown -->
+            <div class="rounded-2xl bg-white border border-forest/15 p-4 flex flex-col justify-between gap-3 h-full">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-forest">${dict.lblFeeList}</h4>
+                  ${
+                    detectedCurrency
+                      ? `<span class="rounded-full bg-butter px-2.5 py-0.5 text-[10px] font-extrabold text-forest border border-forest/10">IDR &bull; ${escapeHtml(
+                          detectedCurrency
+                        )}</span>`
+                      : ""
+                  }
+                </div>
+                <div class="text-xs sm:text-sm text-forest/90 whitespace-pre-line leading-relaxed font-medium">${feeListHtml}</div>
+              </div>
+              <div class="pt-2 border-t border-forest/10 space-y-0.5 text-[11px] text-forest/70">
+                <p class="font-semibold text-forest/80">${dict.feePerTicketNote}</p>
+                ${
+                  detectedCurrency && ev.fee_list
+                    ? `<p>${fxSource === "live" ? dict.fxEstimateLive : dict.fxEstimateFallback}</p>`
+                    : ""
+                }
+              </div>
+            </div>
+
+            <!-- Kanan: Seatplan -->
+            <div class="rounded-2xl bg-white border border-forest/15 p-4 flex flex-col gap-2.5 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-forest">${dict.lblSeatplan}</h4>
+                ${
+                  seatplan
+                    ? `<a href="${escapeHtml(seatplan)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-sage underline hover:text-forest">${dict.openFullImage}</a>`
+                    : ""
+                }
+              </div>
+              ${
+                seatplan
+                  ? `<a href="${escapeHtml(seatplan)}" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center rounded-xl overflow-hidden border border-forest/10 bg-cream p-1.5">
+                       <img src="${escapeHtml(seatplan)}" alt="Seatplan ${escapeHtml(ev.title)}" class="w-full max-h-72 object-contain mx-auto" />
+                     </a>`
+                  : `<div class="flex-1 flex items-center justify-center rounded-xl border-2 border-dashed border-sage/40 bg-cream py-8 px-4 text-center">
+                       <span class="font-serif font-extrabold text-base text-forest tracking-wide">MENYUSUL</span>
+                     </div>`
+              }
+            </div>
+          </div>
+
+          <!-- Kata Kunci DM + Copy -->
+          ${
+            ev.dm_keyword
+              ? `<div class="rounded-2xl bg-sage/15 border border-sage/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                   <div>
+                     <p class="text-[11px] font-bold uppercase tracking-wider text-forest/75">${dict.lblDmKeyword}</p>
+                     <p class="font-mono font-bold text-sm text-forest mt-0.5">${escapeHtml(ev.dm_keyword)}</p>
+                   </div>
+                   <button
+                     type="button"
+                     data-copy-keyword="${escapeHtml(ev.dm_keyword)}"
+                     class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-forest px-4 py-2 text-xs font-bold text-cream hover:bg-forest/90 transition-colors"
+                   >
+                     <span>${dict.btnCopyKeyword}</span>
+                   </button>
+                 </div>`
+              : ""
+          }
+
+          <p class="text-xs text-forest/75 leading-relaxed">
+            ${dict.modalNote}
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <a
+              href="${escapeHtml(primaryBookUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-bold text-cream hover:bg-forest/90 transition-colors"
+            >
+              <span>${bookingLink ? dict.modalBookForm : dict.modalBookWa}</span>
+            </a>
+            ${
+              showSecondaryWa
+                ? `<a
+                     href="${escapeHtml(waFallbackUrl)}"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="inline-flex items-center justify-center rounded-xl border border-forest/25 bg-white px-4 py-3 text-sm font-bold text-forest hover:bg-butter/50 transition-colors"
+                   >
+                     <span>${dict.ctaAskWa}</span>
+                   </a>`
+                : ""
+            }
+            <a
+              href="tnc.html"
+              class="inline-flex items-center justify-center rounded-xl border border-forest/25 px-4 py-3 text-sm font-bold text-forest hover:bg-butter/50 transition-colors"
+            >
+              <span>${dict.ctaReadTnc}</span>
+            </a>
+          </div>
+        `;
+      }
+
+      function openEventModal(ev) {
+        activeModalEvent = ev;
+        renderModalContent(ev);
         modal.classList.remove("hidden");
         modal.classList.add("flex");
         document.body.classList.add("overflow-hidden");
       }
 
       function closeEventModal() {
+        activeModalEvent = null;
         modal.classList.add("hidden");
         modal.classList.remove("flex");
         document.body.classList.remove("overflow-hidden");
       }
 
-      eventModalTriggers.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          openEventModal(btn.getAttribute("data-event-modal"));
-        });
+      // Event delegation untuk klik card di kedua tab
+      function handleGridClick(e) {
+        const card = e.target.closest("[data-event-id]");
+        if (!card) return;
+        const id = card.getAttribute("data-event-id");
+        const ev = eventsData.find((item) => String(item.id) === String(id));
+        if (ev) openEventModal(ev);
+      }
+
+      function handleGridKeydown(e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const card = e.target.closest("[data-event-id]");
+        if (!card) return;
+        e.preventDefault();
+        const id = card.getAttribute("data-event-id");
+        const ev = eventsData.find((item) => String(item.id) === String(id));
+        if (ev) openEventModal(ev);
+      }
+
+      availableGrid.addEventListener("click", handleGridClick);
+      earlyGrid.addEventListener("click", handleGridClick);
+      availableGrid.addEventListener("keydown", handleGridKeydown);
+      earlyGrid.addEventListener("keydown", handleGridKeydown);
+
+      // Copy Kata Kunci DM inside Modal
+      modalBody.addEventListener("click", async (e) => {
+        const copyBtn = e.target.closest("[data-copy-keyword]");
+        if (!copyBtn) return;
+        const text = copyBtn.getAttribute("data-copy-keyword");
+        const dict = translations[currentLang] || translations.id;
+        try {
+          await navigator.clipboard.writeText(text);
+          const span = copyBtn.querySelector("span");
+          if (span) {
+            span.textContent = dict.btnCopied;
+            setTimeout(() => {
+              span.textContent = dict.btnCopyKeyword;
+            }, 2000);
+          }
+        } catch {
+          window.prompt("Copy kata kunci DM:", text);
+        }
       });
 
       modalCloseBtn.addEventListener("click", closeEventModal);
@@ -1262,7 +1618,7 @@
       });
 
       // -------------------------------------------------------
-      // 4. Bilingual Toggle (ID | EN) — Default: ID
+      // 5. Bilingual Toggle (ID | EN) — Default: ID
       // -------------------------------------------------------
       const translations = {
         id: {
@@ -1297,12 +1653,27 @@
           eventsSubtitle: "Pilih kategori booking sesuai status rilis event yang kamu incar.",
           tabAvailableNote: "Detail & Seatplan rilis",
           tabEarlyNote: "Menunggu detail resmi",
-          lblDate: "Tanggal",
-          lblPrice: "Harga",
+          lblConcertDate: "Konser",
+          lblPresaleDate: "Presale",
+          lblWarDate: "War",
+          lblPlatform: "Platform",
+          lblSlotInfo: "Info Slot",
+          lblMaxTicket: "Batas Beli",
+          lblPaymentMethod: "Metode Bayar",
+          lblExtraFees: "Biaya Tambahan",
+          lblSpecialReqs: "Syarat Khusus",
           lblSeatplan: "Seatplan",
-          lblStatus: "Status",
+          lblFeeList: "Rincian Service Fee",
+          lblDmKeyword: "Kata Kunci DM",
+          seatplanAvailable: "Tersedia",
+          openFullImage: "Buka gambar penuh",
+          btnCopyKeyword: "Copy Kata Kunci",
+          btnCopied: "Tersalin!",
           btnSeeDetailBook: "Lihat Detail & Book",
-          btnEarlyWa: "Amankan Slot via WA",
+          btnEarlyDetail: "Lihat Detail & Amankan Slot",
+          emptyAvailable: "Belum ada event pada kategori Bookslot Available saat ini.",
+          emptyEarly: "Belum ada event pada kategori Early Bookslot saat ini.",
+          loadError: "Gagal memuat daftar event. Silakan muat ulang halaman atau hubungi admin via WhatsApp.",
           howEyebrow: "Alur Order",
           howTitle: "Cara Kerja Tixceed",
           step1Title: "Book Slot",
@@ -1324,8 +1695,12 @@
           footerReadTnc: "Syarat & Ketentuan (TnC)",
           footerContactTitle: "Kontak & Sosial Media",
           modalNote:
-            "Booking slot tanpa DP. Silakan hubungi admin via WhatsApp untuk pengisian form dan konfirmasi slot.",
+            "Booking slot tanpa DP. Silakan klik tombol booking atau hubungi admin via WhatsApp untuk konfirmasi slot.",
           modalBookWa: "Book Slot via WA",
+          modalBookForm: "Book Slot Sekarang",
+          feePerTicketNote: "*Fee yang tertera berlaku untuk per tiket.",
+          fxEstimateLive: "*Estimasi mata uang lokal mengikuti kurs terbaru.",
+          fxEstimateFallback: "*Estimasi mata uang lokal menggunakan kurs referensi.",
         },
         en: {
           navEvents: "Events",
@@ -1359,12 +1734,27 @@
           eventsSubtitle: "Select a booking tab based on the event release status.",
           tabAvailableNote: "Details & Seatplan released",
           tabEarlyNote: "Awaiting official details",
-          lblDate: "Date",
-          lblPrice: "Price",
+          lblConcertDate: "Concert",
+          lblPresaleDate: "Presale",
+          lblWarDate: "War Date",
+          lblPlatform: "Platform",
+          lblSlotInfo: "Slot Info",
+          lblMaxTicket: "Max Ticket",
+          lblPaymentMethod: "Payment",
+          lblExtraFees: "Extra Fees",
+          lblSpecialReqs: "Special Requirements",
           lblSeatplan: "Seatplan",
-          lblStatus: "Status",
+          lblFeeList: "Service Fee Breakdown",
+          lblDmKeyword: "DM Keyword",
+          seatplanAvailable: "Available",
+          openFullImage: "Open full image",
+          btnCopyKeyword: "Copy Keyword",
+          btnCopied: "Copied!",
           btnSeeDetailBook: "View Details & Book",
-          btnEarlyWa: "Secure Slot via WA",
+          btnEarlyDetail: "View Details & Secure Slot",
+          emptyAvailable: "No events in Bookslot Available yet.",
+          emptyEarly: "No events in Early Bookslot yet.",
+          loadError: "Failed to load events. Please refresh the page or contact admin via WhatsApp.",
           howEyebrow: "Order Flow",
           howTitle: "How Tixceed Works",
           step1Title: "Book Slot",
@@ -1386,8 +1776,12 @@
           footerReadTnc: "Terms & Conditions (TnC)",
           footerContactTitle: "Contact & Socials",
           modalNote:
-            "Slot booking with no down payment. Contact our admin via WhatsApp to fill out the form and confirm your slot.",
+            "Slot booking with no down payment. Click the booking button or contact our admin via WhatsApp to confirm your slot.",
           modalBookWa: "Book Slot via WA",
+          modalBookForm: "Book Slot Now",
+          feePerTicketNote: "*Listed fee applies per ticket.",
+          fxEstimateLive: "*Local currency estimate uses the latest exchange rate.",
+          fxEstimateFallback: "*Local currency estimate uses reference exchange rate.",
         },
       };
 
@@ -1395,6 +1789,7 @@
       const i18nElements = document.querySelectorAll("[data-i18n]");
 
       function setLanguage(lang) {
+        currentLang = lang;
         document.documentElement.lang = lang;
         const dict = translations[lang] || translations.id;
 
@@ -1411,6 +1806,8 @@
           btn.classList.toggle("text-cream", isActive);
           btn.classList.toggle("text-forest/70", !isActive);
         });
+
+        renderEvents();
       }
 
       langButtons.forEach((btn) => {
@@ -1418,6 +1815,9 @@
           setLanguage(btn.getAttribute("data-lang-btn"));
         });
       });
+
+      // Muat data event dari Supabase saat halaman dibuka
+      loadEventsFromSupabase();
     })();
   </script>
 </body>
